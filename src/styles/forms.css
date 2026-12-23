@@ -1,0 +1,58 @@
+.field-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: var(--weight-bold);
+}
+
+.hint,
+.error,
+.warning {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.hint {
+  color: var(--fg-muted);
+}
+
+.error {
+  color: var(--error);
+}
+
+.warning {
+  color: var(--warn);
+}
+
+button,
+input[type='file']::file-selector-button {
+  height: 2.25rem;
+  padding: 0 var(--space-3);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+input[type='file']::file-selector-button:hover {
+  border-color: var(--fg);
+}
+
+/* long file names would widen the page on a phone */
+input[type='file'] {
+  max-width: 100%;
+  font: inherit;
+}
+
+input[type='file']::file-selector-button {
+  margin-right: var(--space-3);
+}
+
+progress {
+  width: 100%;
+  max-width: 24rem;
+  height: 0.75rem;
+  accent-color: var(--accent);
+}

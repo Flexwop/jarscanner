@@ -1,0 +1,19 @@
+.table {
+  margin-top: var(--space-3);
+  max-width: var(--measure);
+}
+
+.table th {
+  min-width: 7rem;
+  padding-right: var(--space-4);
+}
+
+.list {
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-5);
+}
+
+.list li + li {
+  margin-top: var(--space-2);
+}

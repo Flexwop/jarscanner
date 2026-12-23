@@ -1,0 +1,98 @@
+.form {
+  margin-top: var(--space-4);
+}
+
+.form > input {
+  width: 100%;
+  max-width: 28rem;
+  height: 2.25rem;
+  padding: 0 var(--space-2);
+  background: var(--bg);
+  color: var(--fg);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.option input {
+  accent-color: var(--accent);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.service > h3 {
+  margin-top: 0;
+}
+
+.service + .service {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--border-control);
+}
+
+.reply:not(:empty) {
+  margin: var(--space-5) 0;
+}
+
+.answer {
+  --edge: var(--border-control);
+
+  overflow-wrap: anywhere;
+  border: 2px solid var(--edge);
+}
+
+.answer .answerTitle {
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.answerText {
+  padding: var(--space-1) var(--space-4) var(--space-4);
+}
+
+/* filled: the service has the file. Never green, it's no verdict. */
+.known {
+  --edge: var(--known);
+}
+
+.known > .answerTitle {
+  background: var(--known);
+  color: var(--known-fg);
+}
+
+.unknown > .answerTitle {
+  border-bottom: var(--border-width) solid var(--edge);
+}
+
+.unknown > .answerTitle:last-child {
+  border-bottom: 0;
+}
+
+.flagged {
+  --edge: var(--severity-medium);
+}
+
+.flagged > .answerTitle {
+  background: var(--severity-medium);
+  color: var(--severity-medium-fg);
+}
+
+.failed {
+  --edge: var(--error);
+
+  border-style: dashed;
+}
+
+.failed > .answerTitle {
+  color: var(--error);
+  font-size: var(--text-md);
+}

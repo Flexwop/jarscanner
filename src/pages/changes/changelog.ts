@@ -1,0 +1,85 @@
+export interface Change {
+  // ISO date, also pulls in the rules added that day
+  date: string;
+  items: readonly { text: string; link?: { href: string; name: string } }[];
+}
+
+/** newest first */
+export const changelog: readonly Change[] = [
+  {
+    date: '2026-12-23',
+    items: [
+      {
+        text: 'Scan several files or a whole mods or plugins folder at once, and see the most serious file first.',
+        link: { href: '/how-it-works/#many', name: 'How many files are scanned' },
+      },
+      {
+        text: 'The session token of the game is followed through the code. This finds mods that sign in to servers the ordinary way and also send the token elsewhere. An ordinary sign-in next to an update check is no longer a finding.',
+        link: { href: '/rules/#secrets', name: 'How a sign-in is followed' },
+      },
+      {
+        text: 'The rules were tried on 8 public samples of real attacks. If a file does not say what starts it, code that nothing seems to lead to no longer counts less.',
+        link: { href: '/how-it-works/#real-files', name: 'The test and its limits' },
+      },
+      {
+        text: 'Ask Modrinth whether exactly this file is published there.',
+        link: { href: '/how-it-works/#modrinth', name: 'Asking Modrinth' },
+      },
+      {
+        text: 'Finds plugins whose chat or command handler runs a console command itself, even if the word that triggers it is built at runtime and is not in the file.',
+        link: { href: '/rules/#BACK-002', name: 'BACK-002' },
+      },
+      {
+        text: 'New rule for mods and plugins that accept every certificate and also look up addresses past the system. Together these hide where it connects.',
+      },
+      {
+        text: 'Installers that write to one folder and only list it to remove old versions are no longer mistaken for files that copy themselves into every launcher folder.',
+        link: { href: '/rules/#FS-003', name: 'FS-003' },
+      },
+      {
+        text: 'Finds Linux service files that start a mod with the system, even if the path is built from parts.',
+        link: { href: '/rules/#PERSIST-003', name: 'PERSIST-003' },
+      },
+      {
+        text: 'Each severity has its own colour, and the parts of a result are easier to tell apart.',
+      },
+      { text: 'This page.' },
+    ],
+  },
+  {
+    date: '2026-12-22',
+    items: [
+      {
+        text: 'Compare two files, for example an update with the version before it: new findings, changed classes, new texts.',
+        link: { href: '/compare/', name: 'Compare' },
+      },
+      {
+        text: 'Look up the hash of a file at VirusTotal with your own key.',
+        link: { href: '/virustotal-key/', name: 'VirusTotal key' },
+      },
+      {
+        text: 'Every result starts with a short summary of what the code can do and what you can do now.',
+      },
+      { text: 'Look at the code behind a finding, and search all entries and texts of a file.' },
+      {
+        text: 'Calls are followed from one class to the next, which connects parts that are spread over a mod. More kinds of hidden text are worked out.',
+      },
+      {
+        text: 'New checks for the 2026 attacks SilentNet and WeedHack, backdoors in server plugins, modpacks and odd archives. The token of the game is also recognised in Forge mods for 1.7.10 to 1.20.4.',
+      },
+      { text: 'Save a result as JSON or Markdown.' },
+    ],
+  },
+  {
+    date: '2026-12-21',
+    items: [
+      {
+        text: 'First version: open a mod or plugin in the browser and see its type, metadata, hashes and what could not be read.',
+      },
+      {
+        text: 'The first rules, each with its reason, ordinary uses and sources.',
+        link: { href: '/rules/', name: 'Rules' },
+      },
+    ],
+  },
+];

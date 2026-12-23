@@ -1,0 +1,50 @@
+.groups {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groups > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3);
+  background: var(--bg-subtle);
+}
+
+.groups > li + li {
+  margin-top: var(--space-1);
+}
+
+.groups h3 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.groups p {
+  grid-column: 1;
+  margin: 0;
+}
+
+.count {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.day {
+  max-width: 80ch;
+}
+
+.day ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+
+.day li + li {
+  margin-top: var(--space-2);
+}
+
+.day li li + li {
+  margin-top: var(--space-1);
+}

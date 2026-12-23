@@ -1,0 +1,173 @@
+.opened > button {
+  margin-bottom: var(--space-3);
+}
+
+.progress {
+  margin-top: var(--space-3);
+}
+
+.progress progress {
+  display: block;
+}
+
+.progress p {
+  display: -webkit-box;
+  max-height: 3.2em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.note {
+  margin-top: var(--space-4);
+}
+
+.columnNames {
+  display: none;
+}
+
+.files {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: grid;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-subtle);
+  border-left: 6px solid var(--severity, var(--border-control));
+}
+
+.file + .file {
+  margin-top: var(--space-1);
+}
+
+.file p {
+  margin: 0;
+  max-width: none;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.file p:global(.error) {
+  color: var(--error);
+}
+
+.file > :first-child {
+  justify-self: start;
+}
+
+.status {
+  min-width: 4.5rem;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--border-control);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.unread {
+  border: 1px dashed var(--error);
+  color: var(--error);
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.name button {
+  height: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: var(--weight-bold);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.hash {
+  overflow-wrap: anywhere;
+}
+
+.hash code {
+  padding: 0;
+  background: none;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.counts > span:not(.zero) {
+  color: var(--fg);
+}
+
+.zero {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .file {
+    row-gap: 0;
+  }
+
+  .columnNames,
+  .file {
+    grid-template-columns: 6.25rem 1fr 11rem repeat(4, 3.75rem);
+    align-items: baseline;
+  }
+
+  .columnNames {
+    display: grid;
+    column-gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding: 0 var(--space-3);
+    /* same width as the row edge */
+    border-left: 6px solid transparent;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+
+  .columnNames > :nth-child(n + 4) {
+    text-align: right;
+  }
+
+  .files {
+    margin-top: var(--space-2);
+  }
+
+  .hash {
+    grid-column: 2 / -1;
+  }
+
+  .counts {
+    display: contents;
+  }
+
+  .counts > span {
+    position: relative;
+    font-size: var(--text-md);
+    text-align: right;
+  }
+
+  .zero {
+    display: block;
+    color: var(--fg-muted);
+  }
+
+  /* the column heading already says it */
+  .counts > span > span {
+    position: absolute;
+    right: 0;
+    clip-path: inset(50%);
+  }
+}

@@ -1,0 +1,31 @@
+[data-severity='high'] {
+  --severity: var(--severity-high);
+  --severity-fg: var(--severity-high-fg);
+}
+
+[data-severity='medium'] {
+  --severity: var(--severity-medium);
+  --severity-fg: var(--severity-medium-fg);
+}
+
+[data-severity='low'] {
+  --severity: var(--severity-low);
+  --severity-fg: var(--severity-low-fg);
+}
+
+[data-severity='info'] {
+  --severity: var(--severity-info);
+  --severity-fg: var(--severity-info-fg);
+}
+
+.severity-label {
+  display: inline-block;
+  min-width: 4.5rem;
+  padding: 2px var(--space-2);
+  background: var(--severity);
+  color: var(--severity-fg);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+  text-align: center;
+}

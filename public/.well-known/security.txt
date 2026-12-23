@@ -1,0 +1,4 @@
+Contact: info@flexwop.studio
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, de
+Canonical: https://scanner.flexwop.studio/.well-known/security.txt

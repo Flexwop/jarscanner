@@ -1,0 +1,211 @@
+.textButton {
+  height: auto;
+  min-height: 1.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  text-decoration: underline;
+  /* keep the label at the first line of a long path */
+  vertical-align: top;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.textButton code {
+  padding: 0;
+  background: none;
+}
+
+.group {
+  margin-top: var(--space-4);
+}
+
+.group > summary {
+  font-weight: var(--weight-bold);
+}
+
+.list code {
+  unicode-bidi: isolate;
+}
+
+.search {
+  margin-top: var(--space-3);
+}
+
+.search input {
+  width: 100%;
+  max-width: 28rem;
+  height: 2.25rem;
+  padding: 0 var(--space-2);
+  background: var(--bg);
+  color: var(--fg);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.option {
+  margin-top: var(--space-2);
+}
+
+.option input {
+  accent-color: var(--accent);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.pager p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.pager button[aria-disabled='true'] {
+  color: var(--fg-muted);
+  border-color: var(--border);
+  cursor: default;
+}
+
+.list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.list > li {
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.class {
+  margin: var(--space-3) 0 var(--space-4);
+  padding: var(--space-3);
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--border-control);
+}
+
+.head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.head button {
+  flex: none;
+}
+
+.head :is(h4, h5) {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.class p {
+  overflow-wrap: anywhere;
+}
+
+.method code {
+  font-size: var(--text-sm);
+}
+
+.file {
+  overflow: visible;
+  direction: ltr;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.file mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--weight-bold);
+  outline: var(--border-width) solid var(--accent);
+}
+
+.scroll {
+  position: relative;
+  max-height: 60vh;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-2) var(--space-2);
+  overflow: auto;
+  background: var(--bg-code);
+  border: var(--border-width) solid var(--border);
+}
+
+.listing {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.listing thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-code);
+}
+
+.listing th,
+.listing td {
+  padding: 2px var(--space-3) 2px 0;
+}
+
+.listing th:first-child,
+.listing td:first-child {
+  width: 4rem;
+  color: var(--fg-muted);
+  text-align: right;
+}
+
+.listing td {
+  border-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+/* keep file order for right-to-left text */
+.listing code {
+  direction: ltr;
+  unicode-bidi: isolate-override;
+  padding: 0;
+  background: none;
+}
+
+.listing .marked td {
+  background: var(--bg-subtle);
+  border-block: var(--border-width) solid var(--accent);
+}
+
+.instruction {
+  color: var(--accent);
+}
+
+.note {
+  display: block;
+  font-weight: var(--weight-bold);
+}
+
+@media (max-width: 40rem) {
+  .pager p {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 40rem) {
+  .instruction {
+    display: inline-block;
+    min-width: 9rem;
+  }
+}

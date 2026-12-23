@@ -1,0 +1,93 @@
+.slots {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--bg-subtle);
+  border: 2px dashed var(--border-control);
+  border-radius: var(--radius);
+}
+
+.slot h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.slot p {
+  margin: 0;
+}
+
+.slot button {
+  background: var(--bg);
+}
+
+.chosen {
+  overflow-wrap: anywhere;
+}
+
+.filled {
+  border-style: solid;
+}
+
+.dragging {
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.actions p {
+  margin: 0;
+}
+
+.progress,
+.result {
+  margin-top: var(--space-5);
+}
+
+.progress label,
+.progress progress {
+  display: block;
+}
+
+.progress button {
+  margin-top: var(--space-3);
+}
+
+.columns ul {
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-5);
+}
+
+.columns li + li {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .slots {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 56rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+}
