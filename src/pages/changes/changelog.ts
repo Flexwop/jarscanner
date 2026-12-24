@@ -14,6 +14,15 @@ export const changelog: readonly Change[] = [
         link: { href: '/rules/#CHAIN-008', name: 'The new rule' },
       },
       {
+        text: 'New rules for cookie theft through the browser’s debugging interface, control of mouse and keyboard, and closing browsers. More tricks against Windows Defender are recognised.',
+      },
+      {
+        text: 'New rules for remote command lines, uploads to free file hosts and files that delete themselves. More wallet extensions, the Roblox sign-in and changes to Discord two-factor sign-in are recognised.',
+      },
+      {
+        text: 'New rules for deleted backups and logs, Wi-Fi passwords, SSH keys, new accounts and remote desktop, and shutting the computer down.',
+      },
+      {
         text: 'The result says when part of a file is native code or packed data that the scanner cannot read, and links to a form to report a wrong finding.',
       },
     ],

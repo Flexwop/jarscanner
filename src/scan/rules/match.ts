@@ -8,6 +8,7 @@ export type FactId =
   | CallFact
   // NET-001 without methods that read their own jar
   | 'connects'
+  | 'opens-socket'
   | 'program-name'
   | 'jar-name'
   // LOAD-002 from bytes, without URLClassLoader

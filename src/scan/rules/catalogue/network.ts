@@ -162,6 +162,17 @@ export const networkIndicators = [
     sources: [silentnet],
   },
   {
+    id: 'NET-015',
+    added: '2026-12-24',
+    severity: 'medium',
+    title: 'Uploads files to a free file host',
+    looksFor: 'The upload addresses of Gofile, Catbox, Litterbox and 0x0.st.',
+    why: 'Stealers pack what they collected and put it on such a host, then send only the link.',
+    legitimateUses: 'Mods that let you share a screenshot or a log.',
+    evidence: ['text'],
+    sources: [attack('T1567', 'Exfiltration Over Web Service')],
+  },
+  {
     id: 'NET-013',
     added: '2026-12-23',
     severity: 'medium',

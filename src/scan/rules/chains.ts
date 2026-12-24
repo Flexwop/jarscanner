@@ -30,7 +30,15 @@ interface Chain {
   ifFollowed?: Severity | null;
 }
 
-const accounts = ['CRED-002', 'CRED-003', 'CRED-004', 'CRED-005', 'CRED-006'] as const;
+const accounts = [
+  'CRED-002',
+  'CRED-003',
+  'CRED-004',
+  'CRED-005',
+  'CRED-006',
+  'CRED-009',
+  'CRED-010',
+] as const;
 const autostart = ['PERSIST-001', 'PERSIST-002', 'PERSIST-003', 'PERSIST-004'] as const;
 const addresses = ['NET-005', 'NET-006', 'NET-008', 'NET-009', 'NET-013'] as const;
 const loaders = ['LOAD-001', 'url-loader', 'LOAD-002'] as const;
@@ -43,7 +51,7 @@ const chains: readonly Chain[] = [
   // cape and skin mods sign in with the token too
   {
     ...{ id: 'CHAIN-001', severity: 'high', maxCalls: 4, maxTotal: 6, scope: 'class' },
-    parts: [['takes-token'], ['NET-003', 'NET-004', ...addresses, 'hidden-name']],
+    parts: [['takes-token'], ['NET-003', 'NET-004', 'NET-015', ...addresses, 'hidden-name']],
     ifFollowed: 'medium',
   },
   {
@@ -145,6 +153,11 @@ const chains: readonly Chain[] = [
   {
     ...{ id: 'CHAIN-008', severity: 'high', maxCalls: 1, scope: 'class', closeIsEnough: true },
     parts: [['EXEC-004'], ['EXEC-001']],
+  },
+  // reverse shell: what arrives is typed into a command line
+  {
+    ...{ id: 'CHAIN-009', severity: 'high', maxCalls: 1, scope: 'class', closeIsEnough: true },
+    parts: [['opens-socket'], ['feeds-process'], ['EXEC-002']],
   },
   // accepts any certificate and bypasses the system's DNS
   {

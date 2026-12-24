@@ -15,6 +15,7 @@ export type CallFact =
   | 'SPY-004'
   | 'SPY-003'
   | 'SPY-006'
+  | 'SPY-007'
   | 'CRED-008'
   | 'sets-clipboard'
   | 'loads-plugin'
@@ -32,6 +33,8 @@ export type CallFact =
   | 'LOAD-007'
   | 'sends-command'
   | 'reads-pixels'
+  // writes into a program that it started
+  | 'feeds-process'
   | 'writes';
 
 // `owner.name`, or `owner.*`
@@ -39,6 +42,8 @@ const calls: Record<string, CallFact> = {
   'java/lang/Runtime.exec': 'EXEC-001',
   'java/lang/ProcessBuilder.start': 'EXEC-001',
   'java/lang/ProcessBuilder.startPipeline': 'EXEC-001',
+
+  'java/lang/Process.getOutputStream': 'feeds-process',
 
   'java/awt/Desktop.open': 'EXEC-003',
   'java/awt/Desktop.edit': 'EXEC-003',
@@ -56,6 +61,9 @@ const calls: Record<string, CallFact> = {
   'java/awt/datatransfer/Clipboard.setContents': 'sets-clipboard',
   'java/awt/Robot.createScreenCapture': 'SPY-002',
   'java/awt/Robot.createMultiResolutionScreenCapture': 'SPY-002',
+  'java/awt/Robot.keyPress': 'SPY-007',
+  'java/awt/Robot.mousePress': 'SPY-007',
+  'java/awt/Robot.mouseMove': 'SPY-007',
   'java/lang/ProcessHandle.allProcesses': 'SPY-004',
 
   'org/jnativehook/GlobalScreen.registerNativeHook': 'SPY-003',

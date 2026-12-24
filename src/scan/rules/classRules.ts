@@ -87,6 +87,9 @@ export function matchClass(path: string, facts: ClassFacts): Match[] {
     if (fact === 'NET-001' && !readsJar.has(reference.method)) {
       add('connects', callEvidence(path, reference));
     }
+    if (fact === 'NET-001' && reference.owner === 'java/net/Socket') {
+      add('opens-socket', callEvidence(path, reference));
+    }
     if (fact === 'url-loader') add('LOAD-002', callEvidence(path, reference));
     if (fact === 'LOAD-002') add('defines', callEvidence(path, reference));
     if (fact === 'reads-memory') inMemory.add(reference.method);

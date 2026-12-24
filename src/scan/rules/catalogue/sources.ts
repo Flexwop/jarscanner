@@ -24,6 +24,16 @@ export const bombay: Source = {
   url: 'https://jarscanner.github.io/bombay.html',
 };
 
+export const weedhackSample: Source = {
+  title: 'WeedHack stealer: technical analysis (2026)',
+  url: 'https://0xresetti.github.io/weedhack.html',
+};
+
+export const microStealer: Source = {
+  title: 'ANY.RUN: MicroStealer, a stealer in Java (2026)',
+  url: 'https://any.run/cybersecurity-blog/microstealer-technical-analysis/',
+};
+
 export const mmpa: Source = {
   title: 'MMPA: overview with Comet and Ectasy (September 2023)',
   url: 'https://blog.mmpa.info/posts/overview-sep-23',

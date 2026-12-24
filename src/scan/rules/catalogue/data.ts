@@ -1,5 +1,15 @@
 import type { Indicator } from '../indicator';
-import { attack, blurry, fractureiser, javadoc, silentnet, stargazers, weedhack } from './sources';
+import {
+  attack,
+  blurry,
+  fractureiser,
+  javadoc,
+  silentnet,
+  stargazers,
+  weedhack,
+  microStealer,
+  weedhackSample,
+} from './sources';
 
 const none = 'No common use in a mod or plugin is known.';
 
@@ -47,7 +57,7 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names the storage of the Discord app',
     looksFor:
-      'The folder Local Storage together with leveldb or with the folder of Discord, Discord Canary, Discord PTB or Lightcord, the sign dQw4w9WgXcQ: in front of an encrypted token, or the address at which Discord lists how an account pays.',
+      'The folder Local Storage together with leveldb or with the folder of Discord, Discord Canary, Discord PTB or Lightcord, the sign dQw4w9WgXcQ: in front of an encrypted token, or the address at which Discord lists how an account pays. Also the address that changes two-factor sign-in.',
     why: 'Discord keeps the token there that signs you in. With it, someone else can use your account without a password.',
     legitimateUses: `${none} Discord status displays talk to the running app and do not read its files.`,
     evidence: ['text'],
@@ -69,7 +79,7 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names files of cryptocurrency wallets',
     looksFor:
-      'wallet.dat, exodus.wallet, the data folders of Electrum, Ethereum, Exodus or Atomic, or the browser extension number of MetaMask.',
+      'wallet.dat, exodus.wallet, the data folders of Electrum, Ethereum, Exodus or Atomic, or the browser extension number of MetaMask. Also the store ids of the wallet extensions MetaMask, Phantom, Coinbase, TronLink and Binance.',
     why: 'Whoever copies these files can try to empty the wallet.',
     legitimateUses: none,
     evidence: ['text'],
@@ -87,7 +97,7 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names account files of other programs',
     looksFor:
-      'The tdata folder of Telegram Desktop, loginusers.vdf of Steam, or recentservers.xml and sitemanager.xml of FileZilla.',
+      'The tdata folder of Telegram Desktop, loginusers.vdf of Steam, or recentservers.xml and sitemanager.xml of FileZilla. Also the sign-in cookie of Roblox.',
     why: 'They hold sign-ins or passwords of programs that have nothing to do with Minecraft.',
     legitimateUses: none,
     evidence: ['text'],
@@ -125,6 +135,40 @@ export const dataIndicators = [
       },
       attack('T1555.004', 'Windows Credential Manager'),
     ],
+  },
+  {
+    id: 'CRED-009',
+    added: '2026-12-24',
+    severity: 'high',
+    title: 'Reads cookies through the browser itself',
+    looksFor:
+      'The commands Network.getAllCookies and Storage.getCookies of the debugging interface of Chromium browsers. Medium: the option --remote-debugging-port, which switches that interface on.',
+    why: 'A browser started this way hands out every cookie already decrypted, and a cookie is enough to use your sign-in on a website.',
+    legitimateUses: 'Mods with a built-in browser switch the interface on for developers.',
+    evidence: ['text'],
+    sources: [microStealer, attack('T1539', 'Steal Web Session Cookie')],
+  },
+  {
+    id: 'CRED-010',
+    added: '2026-12-24',
+    severity: 'high',
+    title: 'Reads saved Wi-Fi passwords',
+    looksFor: 'The netsh command that shows a wireless profile with its key in clear text.',
+    why: 'Stealers collect the passwords of your networks with it.',
+    legitimateUses: 'Hardly any. A mod has no reason to read them.',
+    evidence: ['text'],
+    sources: [attack('T1555', 'Credentials from Password Stores')],
+  },
+  {
+    id: 'CRED-011',
+    added: '2026-12-24',
+    severity: 'medium',
+    title: 'Names your private SSH keys',
+    looksFor: 'Paths of the files id_rsa, id_ed25519 and id_ecdsa in the .ssh folder.',
+    why: 'Whoever has such a key can sign in to your servers.',
+    legitimateUses: 'Plugins that upload backups over SFTP with a key.',
+    evidence: ['text'],
+    sources: [attack('T1552.004', 'Unsecured Credentials: Private Keys')],
   },
   {
     id: 'SPY-001',
@@ -204,6 +248,18 @@ export const dataIndicators = [
       'Mods that show the faces of players or move the head of a character with yours.',
     evidence: ['call'],
     sources: [weedhack, attack('T1125', 'Video Capture')],
+  },
+  {
+    id: 'SPY-007',
+    added: '2026-12-24',
+    severity: 'low',
+    title: 'Moves the mouse or types for you',
+    looksFor: 'Calls to java.awt.Robot that press keys or buttons or move the mouse.',
+    why: 'It works outside the game too. Remote control tools use it to act as if they sat at your computer.',
+    legitimateUses:
+      'Automation and accessibility mods, and mods that keep a player from being marked as away.',
+    evidence: ['call'],
+    sources: [weedhackSample],
   },
   {
     id: 'MINE-001',
@@ -303,6 +359,29 @@ export const dataIndicators = [
     ],
   },
   {
+    id: 'PERSIST-007',
+    added: '2026-12-24',
+    severity: 'high',
+    title: 'Creates a Windows account or opens remote desktop',
+    looksFor:
+      'The command net user with /add, net localgroup administrators with /add, or the setting that allows remote desktop.',
+    why: 'It is a way back into the computer after the mod is gone.',
+    legitimateUses: 'Setup tools for servers.',
+    evidence: ['text'],
+    sources: [attack('T1136', 'Create Account')],
+  },
+  {
+    id: 'PERSIST-008',
+    added: '2026-12-24',
+    severity: 'medium',
+    title: 'Names the list of keys that may sign in over SSH',
+    looksFor: 'The path of the file authorized_keys in the .ssh folder.',
+    why: 'A key added there lets its owner into the server at any time.',
+    legitimateUses: 'Plugins that manage SSH access on purpose.',
+    evidence: ['text'],
+    sources: [attack('T1098.004', 'SSH Authorized Keys')],
+  },
+  {
     id: 'DEF-001',
     severity: 'high',
     title: 'Changes the protection of Windows',
@@ -358,5 +437,38 @@ export const dataIndicators = [
     legitimateUses: none,
     evidence: ['text'],
     sources: [weedhack, attack('T1548.002', 'Bypass User Account Control')],
+  },
+  {
+    id: 'DEF-006',
+    added: '2026-12-24',
+    severity: 'medium',
+    title: 'Deletes itself after it ran',
+    looksFor: 'A command line that waits with ping or timeout and then deletes a file.',
+    why: 'A program cannot delete itself while it runs, so it asks the command line to do it a moment later. This removes the traces.',
+    legitimateUses: 'Updaters that replace their own file.',
+    evidence: ['text'],
+    sources: [attack('T1070.004', 'File Deletion')],
+  },
+  {
+    id: 'DEF-007',
+    added: '2026-12-24',
+    severity: 'high',
+    title: 'Deletes the backups that Windows keeps',
+    looksFor: 'Commands that delete shadow copies or backups, or switch off recovery.',
+    why: 'Ransomware does this first, so that nothing can be restored.',
+    legitimateUses: 'Hardly any. A mod has no reason to do this.',
+    evidence: ['text'],
+    sources: [attack('T1490', 'Inhibit System Recovery')],
+  },
+  {
+    id: 'DEF-008',
+    added: '2026-12-24',
+    severity: 'medium',
+    title: 'Clears the logs of Windows',
+    looksFor: 'The command wevtutil with cl or clear-log, or Clear-EventLog.',
+    why: 'It removes the traces of what was done before.',
+    legitimateUses: 'Tools for server administrators.',
+    evidence: ['text'],
+    sources: [attack('T1070.001', 'Clear Windows Event Logs')],
   },
 ] as const satisfies readonly Indicator[];

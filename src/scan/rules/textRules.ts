@@ -50,6 +50,11 @@ export const textRules: readonly TextRule[] = [
   },
 
   {
+    id: 'NET-015',
+    pattern:
+      /\bgofile\.io\/(?:contents\/)?uploadfile\b|\bcatbox\.moe\/(?:user\/api\.php|resources\/internals\/api\.php)|\bhttps?:\/\/0x0\.st\b/i,
+  },
+  {
     id: 'NET-013',
     pattern:
       /\b(?:webhook\.site|(?:[\w-]{1,63}\.)?(?:m\.pipedream\.net|requestbin\.(?:com|net)|beeceptor\.com|interact\.sh|oast\.(?:pro|live|site|online|fun|me)|burpcollaborator\.net|oastify\.com))\b/i,
@@ -112,6 +117,7 @@ export const textRules: readonly TextRule[] = [
   // remove tokens from their reports.
   { id: 'CRED-003', pattern: /\bdQw4w9WgXcQ:/ },
   { id: 'CRED-003', pattern: /\/users\/@me\/billing\/payment-sources\b/ },
+  { id: 'CRED-003', pattern: /\/users\/@me\/mfa\// },
   { id: 'CRED-004', pattern: path('User Data', String.raw`(?:Default|Profile|Local State)`) },
   { id: 'CRED-004', pattern: file('Login Data') },
   { id: 'CRED-004', pattern: file(String.raw`(?:key[34]\.db|logins\.json|cookies\.sqlite)`) },
@@ -121,10 +127,47 @@ export const textRules: readonly TextRule[] = [
   { id: 'CRED-005', pattern: path('(?:atomic|Exodus)', '(?:Local Storage|exodus)') },
   // MetaMask's id in the Chrome Web Store
   { id: 'CRED-005', pattern: /nkbihfbeogaeaoehlefnkodbefgpgknn/ },
+  // Phantom, Coinbase, TronLink and Binance wallet in the Chrome Web Store
+  {
+    id: 'CRED-005',
+    pattern:
+      /bfnaelmomeimhlpmgjnjophhpkkoljpa|hnfanknocfeofbddgcijnmhnfnkdnaad|ibnejdfjmmkpcnlpebklmnkoeoihofec|fhbohimaelbohpjbbldcngcnapndodjp/,
+  },
+  // the sign-in cookie of Roblox
+  { id: 'CRED-006', pattern: /\.ROBLOSECURITY\b/ },
   { id: 'CRED-006', pattern: path('Telegram Desktop', 'tdata') },
   { id: 'CRED-006', pattern: /\bloginusers\.vdf\b/i },
   { id: 'CRED-006', pattern: path('FileZilla', String.raw`(?:recentservers|sitemanager)\.xml`) },
 
+  { id: 'CRED-009', pattern: /\b(?:Network\.getAllCookies|Storage\.getCookies)\b/ },
+  { id: 'CRED-009', pattern: /--remote-debugging-(?:port|pipe)\b/, ...medium },
+  {
+    id: 'EXEC-005',
+    pattern:
+      /\btaskkill(?:\.exe)?\b[^\n]{0,100}\b(?:chrome|msedge|firefox|brave|opera|discord(?:canary|ptb)?)\.exe\b/i,
+  },
+  {
+    id: 'DEF-006',
+    pattern: /\b(?:ping|timeout)\b[^\n]{0,80}?&{1,2}\s*(?:del|erase|rmdir)\s/i,
+  },
+  {
+    id: 'DEF-007',
+    pattern:
+      /\bvssadmin(?:\.exe)?\s+delete\s+shadows\b|\bwbadmin(?:\.exe)?\s+delete\b|\bshadowcopy\s+delete\b|\brecoveryenabled\s+no\b/i,
+  },
+  { id: 'DEF-008', pattern: /\bwevtutil(?:\.exe)?\s+(?:cl|clear-log)\b|\bClear-EventLog\b/i },
+  {
+    id: 'CRED-010',
+    pattern: /\bnetsh(?:\.exe)?\s+wlan\s+show\s+profiles?\b[^\n]{0,120}\bkey\s*=\s*clear\b/i,
+  },
+  { id: 'CRED-011', pattern: path('\\.ssh', 'id_(?:rsa|ed25519|ecdsa)\\b') },
+  {
+    id: 'PERSIST-007',
+    pattern:
+      /\bnet1?(?:\.exe)?\s+(?:user|localgroup)\s[^\n]{0,120}\s\/add\b|\bfDenyTSConnections\b/i,
+  },
+  { id: 'PERSIST-008', pattern: path('\\.ssh', 'authorized_keys\\b') },
+  { id: 'EXEC-006', pattern: /\bshutdown(?:\.exe)?\s+(?:\/[srp]\b|-[hr]\s+(?:now\b|\+?\d))/i },
   { id: 'CRED-008', pattern: /\bCryptUnprotectData\b|\bProtectedData\]?::Unprotect\b/ },
   { id: 'SPY-003', pattern: /^(?:SetWindowsHookEx[AW]?|GetAsyncKeyState)$/ },
 
@@ -143,6 +186,7 @@ export const textRules: readonly TextRule[] = [
     pattern: path('Software', 'Microsoft', 'Windows', 'CurrentVersion', String.raw`Run(?:Once)?\b`),
   },
   { id: 'PERSIST-001', pattern: /\bschtasks(?:\.exe)?\b|\b(?:Register|New)-ScheduledTask\b/i },
+  { id: 'PERSIST-001', pattern: /\bsc(?:\.exe)?\s+create\s[^\n]{0,200}\bbinPath\s*=/i },
   { id: 'PERSIST-002', pattern: path('Start Menu', 'Programs', 'Startup') },
   { id: 'PERSIST-002', pattern: /\bshell:(?:common )?startup\b/i },
   { id: 'PERSIST-003', pattern: /\/etc\/systemd\/system\b|\.config\/systemd\/user\b/ },
@@ -176,6 +220,11 @@ export const textRules: readonly TextRule[] = [
     id: 'MINE-001',
     pattern:
       /\bstratum\+(?:tcp|ssl|tls)\b|\bxmrig\b|\b(?:supportxmr|minexmr|moneroocean|nanopool|2miners|hashvault|unmineable)\.(?:com|org|stream|pro)\b/i,
+  },
+  // switches off script scanning, or removes what Defender knows
+  {
+    id: 'DEF-001',
+    pattern: /\bamsiInitFailed\b|\bMpCmdRun(?:\.exe)?["']?\s+-RemoveDefinitions\b/i,
   },
   { id: 'DEF-001', pattern: /\b(?:Add|Set)-MpPreference\b|\bnetsh\s+advfirewall\b/i },
 ];
