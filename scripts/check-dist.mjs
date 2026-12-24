@@ -221,7 +221,7 @@ check(
 /** @type {Record<string, string[]>} */
 const prerenderedContent = {
   '/': [
-    '>Jar scanner</h1>',
+    '>See what a Minecraft mod can do before you install it</h1>',
     ' for="jar-file">Drop a jar file here or choose one</label><input type="file"',
     'Up to 256 MB',
     '<noscript><p class="error">Error: The scan needs JavaScript',

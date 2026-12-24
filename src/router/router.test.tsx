@@ -86,7 +86,10 @@ describe('router', () => {
 
     act(() => history.back());
 
-    const heading = await screen.findByRole('heading', { level: 1, name: 'Jar scanner' });
+    const heading = await screen.findByRole('heading', {
+      level: 1,
+      name: 'See what a Minecraft mod can do before you install it',
+    });
     expect(window.location.pathname).toBe('/');
     await waitFor(() => expect(window.scrollTo).toHaveBeenLastCalledWith(0, 300));
     expect(document.activeElement).toBe(heading);

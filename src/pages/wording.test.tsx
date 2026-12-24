@@ -12,7 +12,7 @@ const forbidden =
   /\b(safe|safely|clean|secure|trusted|verified|malware|virus|antivirus|threats?|infected|harmless)\b|virus-free|(malware|virus) (detected|found)|!/i;
 
 it.each([
-  ['/', 'Jar scanner'],
+  ['/', 'See what a Minecraft mod can do before you install it'],
   ['/compare/', 'Compare'],
   ['/how-it-works/', 'How it works'],
   ['/rules/', 'Rules'],

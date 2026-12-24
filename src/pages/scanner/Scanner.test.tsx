@@ -181,9 +181,9 @@ describe('Scanner', () => {
     expect(screen.getByText('and 30 more')).toBeTruthy();
   });
 
-  it('moves the explanation below the result and closes it', async () => {
+  it('keeps the explanation closed and below the result', async () => {
     const about = () => screen.getByRole('heading', { name: 'What it does not do', hidden: true });
-    expect(about().closest('details')).toBeNull();
+    expect(about().closest('details')?.open).toBe(false);
     await userEvent.upload(input(), jar());
     lastWorker().send({ type: 'result', result });
     const heading = await resultHeading();

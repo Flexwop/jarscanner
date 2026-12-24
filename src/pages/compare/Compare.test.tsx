@@ -140,7 +140,10 @@ describe('choosing the files', () => {
     const last = lastWorker();
     expect(last.terminated).toBe(false);
     fireEvent.click(screen.getByRole('link', { name: 'Scanner' }));
-    await screen.findByRole('heading', { level: 1, name: 'Jar scanner' });
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'See what a Minecraft mod can do before you install it',
+    });
     expect(last.terminated).toBe(true);
   }
 
