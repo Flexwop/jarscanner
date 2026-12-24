@@ -9,6 +9,7 @@ import { distinct } from './Facts';
 import { formatNames } from './formatNames';
 import { describeResult } from './headline';
 import { formatBytes, formatNumber } from './numbers';
+import { reportUrl } from './reportUrl';
 import { SeverityCounts } from './SeverityCounts';
 import { VirusTotalLink } from './VirusTotalLink';
 import styles from './Result.module.css';
@@ -53,6 +54,12 @@ export function ResultHead({ file, result, entries, onAnother }: ResultHeadProps
         </div>
         <p className={styles.headline}>{headline}</p>
         <p className="hint">{note}</p>
+        <p className="hint">
+          <a href={reportUrl(entries)} target="_blank" rel="noreferrer">
+            Report a wrong or unclear finding on GitHub
+          </a>{' '}
+          (needs an account, only rule numbers are filled in)
+        </p>
         <dl className={styles.keyFacts}>
           {facts.map(([name, value]) => (
             <div key={name}>

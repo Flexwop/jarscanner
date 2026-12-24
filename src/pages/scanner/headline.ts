@@ -18,13 +18,18 @@ export function describeResult({ findings, problems }: ScanResult): {
     };
   }
   const incomplete = problems.some(({ kind }) => problemTexts[kind].level === 'error');
-  return {
-    headline: findingsHeadline(findings, incomplete),
-    note: incomplete
-      ? `Part of the file was not read. The list of problems says which. ${limitsNote}`
-      : limitsNote,
-  };
+  const notes = [limitsNote];
+  if (findings.some(({ id }) => unreadable.has(id))) {
+    notes.unshift(
+      'This file has native code or packed data. The scanner cannot read inside it, so what that part does is unknown.',
+    );
+  }
+  if (incomplete) notes.unshift('Part of the file was not read. The list of problems says which.');
+  return { headline: findingsHeadline(findings, incomplete), note: notes.join(' ') };
 }
+
+// methods, programs and data that are not Java
+const unreadable = new Set(['NATIVE-002', 'NATIVE-003', 'NATIVE-004', 'NATIVE-005', 'CHAIN-007']);
 
 function findingsHeadline(findings: Finding[], incomplete: boolean): string {
   if (findings.some(({ severity }) => severity === 'high' || severity === 'medium')) {

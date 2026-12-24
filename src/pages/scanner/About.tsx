@@ -3,7 +3,7 @@ import { defaultLimits } from '../../scan/limits';
 import { formatBytes, formatNumber } from './numbers';
 import styles from './Scanner.module.css';
 
-export function About() {
+export default function About() {
   return (
     <div className={styles.columns}>
       <div>

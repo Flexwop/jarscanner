@@ -1,10 +1,12 @@
-import { useRef } from 'react';
-import { About } from './About';
+import { lazy, Suspense, useRef } from 'react';
 import { FileField } from './FileField';
 import { Intro } from './Intro';
 import { ScanProgress } from './ScanProgress';
 import { useScan } from './useScan';
 import styles from './Scanner.module.css';
+
+// long and below the fold, so not part of the first download
+const About = lazy(() => import('./About'));
 
 export function Scanner() {
   const { state, announcement, start, startMany, reset } = useScan();
@@ -75,7 +77,9 @@ export function Scanner() {
       {!isDone && <Intro />}
       <details className={styles.about}>
         <summary>About this scanner: what it does, what it does not do, and its limits</summary>
-        <About />
+        <Suspense>
+          <About />
+        </Suspense>
       </details>
     </>
   );
