@@ -7,6 +7,18 @@ export interface Change {
 /** newest first */
 export const changelog: readonly Change[] = [
   {
+    date: '2026-12-24',
+    items: [
+      {
+        text: 'Finds commands that download a script and run it. A public sample that did this from a mod was only rated Low before.',
+        link: { href: '/rules/#CHAIN-008', name: 'The new rule' },
+      },
+      {
+        text: 'The result says when part of a file is native code or packed data that the scanner cannot read, and links to a form to report a wrong finding.',
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     items: [
       {

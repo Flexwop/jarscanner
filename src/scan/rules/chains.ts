@@ -141,6 +141,11 @@ const chains: readonly Chain[] = [
     ...{ id: 'CHAIN-005', severity: 'high', maxCalls: Infinity, scope: 'file' },
     parts: [autostart, ['EXEC-001']],
   },
+  // the command is a text, the start of it is next to it
+  {
+    ...{ id: 'CHAIN-008', severity: 'high', maxCalls: 1, scope: 'class', closeIsEnough: true },
+    parts: [['EXEC-004'], ['EXEC-001']],
+  },
   // accepts any certificate and bypasses the system's DNS
   {
     ...{

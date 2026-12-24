@@ -1,6 +1,7 @@
 import type { Indicator } from '../indicator';
 import {
   attack,
+  bombay,
   blurry,
   fractureiser,
   javadoc,
@@ -39,6 +40,19 @@ export const codeIndicators = [
       'Reading hardware details, finding folders of the user, restarting a server, showing a notification on macOS. Small libraries that do this are part of many mods.',
     evidence: ['text'],
     sources: [weedhack, attack('T1059', 'Command and Scripting Interpreter')],
+  },
+  {
+    id: 'EXEC-004',
+    added: '2026-12-24',
+    severity: 'medium',
+    title: 'Has a command that downloads a script and runs it',
+    looksFor:
+      'A text in which irm, iwr, Invoke-RestMethod, Invoke-WebRequest, curl or wget is piped into iex, Invoke-Expression or a shell, or in which iex runs what is downloaded.',
+    why: 'What runs is not in the file and can be changed at any time. A mod that starts programs and has this command is High (CHAIN-008).',
+    legitimateUses:
+      'A message that tells an administrator which command installs a tool. The mod only shows it.',
+    evidence: ['text'],
+    sources: [bombay, attack('T1059.001', 'PowerShell')],
   },
   {
     id: 'EXEC-003',

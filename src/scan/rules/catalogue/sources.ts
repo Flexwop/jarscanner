@@ -19,6 +19,11 @@ export const silentnet: Source = {
   url: 'https://www.sonicwall.com/blog/fake-minecraft-mod-uses-the-polygon-blockchain-to-deliver-a-python-infostealer',
 };
 
+export const bombay: Source = {
+  title: 'Bombay stealer analysis: a mod that runs a PowerShell download (2026)',
+  url: 'https://jarscanner.github.io/bombay.html',
+};
+
 export const mmpa: Source = {
   title: 'MMPA: overview with Comet and Ectasy (September 2023)',
   url: 'https://blog.mmpa.info/posts/overview-sep-23',

@@ -1,5 +1,5 @@
 import type { Indicator } from '../indicator';
-import { attack, fractureiser, stargazers, weedhack } from './sources';
+import { attack, bombay, fractureiser, stargazers, weedhack } from './sources';
 
 export const combinedIndicators = [
   {
@@ -123,5 +123,17 @@ export const combinedIndicators = [
     evidence: ['method', 'file'],
     combines: ['NATIVE-002', 'NATIVE-003', 'NATIVE-004', 'NATIVE-005'],
     sources: [weedhack, attack('T1027', 'Obfuscated Files or Information')],
+  },
+  {
+    id: 'CHAIN-008',
+    added: '2026-12-24',
+    severity: 'high',
+    title: 'Can download a script and run it',
+    looksFor: 'The command from EXEC-004 and code that starts programs (EXEC-001) in one class.',
+    why: 'The mod can run whatever the address sends, outside the game and with all rights of your user account.',
+    legitimateUses: 'Installers that set up a tool this way. A mod or plugin has no reason to.',
+    evidence: ['call', 'text'],
+    combines: ['EXEC-004', 'EXEC-001'],
+    sources: [bombay],
   },
 ] as const satisfies readonly Indicator[];

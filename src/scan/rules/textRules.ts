@@ -79,6 +79,17 @@ export const textRules: readonly TextRule[] = [
     pattern: /\bInvoke-(?:Expression|WebRequest)\b|\bNet\.WebClient\)\.Download/i,
     ...medium,
   },
+  // downloaded text goes straight into an interpreter
+  {
+    id: 'EXEC-004',
+    pattern:
+      /\b(?:irm|iwr|Invoke-RestMethod|Invoke-WebRequest|curl|wget)\b[^|\n]{0,300}\|\s*(?:iex|Invoke-Expression|(?:ba|z)?sh)\b/i,
+  },
+  {
+    id: 'EXEC-004',
+    pattern:
+      /\b(?:iex|Invoke-Expression)\b[\s(]{1,8}(?:(?:irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\b|[^\n]{0,200}\.DownloadString\b)/i,
+  },
   // Minecraft opens links with "rundll32 url.dll,FileProtocolHandler"
   { id: 'EXEC-002', pattern: /\brundll32(?:\.exe)?["']?\s+(?!url\.dll)\S/i, ...medium },
 

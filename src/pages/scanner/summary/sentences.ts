@@ -137,9 +137,11 @@ export const sentences: Record<RuleId, Template> = {
   }),
   'CHAIN-007': can('run as a native library from the start, which this scan cannot look into'),
 
+  'CHAIN-008': can('download a script and run it'),
   'EXEC-001': can('start other programs'),
   'EXEC-002': ifSerious((entry) => ({ can: ['use the system command ', textOf(entry)] })),
   'EXEC-003': can('open files or web pages'),
+  'EXEC-004': can('download a script and run it'),
   'LOAD-001': fetches('load code', 'run it'),
   'LOAD-002': can('load or create classes while it runs'),
   'LOAD-003': can('unpack code in memory and run it, without saving it as a file'),
