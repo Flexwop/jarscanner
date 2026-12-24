@@ -42,6 +42,9 @@ export function Scanner() {
             <li>
               It is <Link href="/how-it-works/#real-files">tried on real harmful files</Link>.
             </li>
+            <li>
+              The <a href="https://github.com/Flexwop/jarscanner">source code</a> is public.
+            </li>
           </ul>
           <p>
             <Link href="/changes/#checks">What it checks</Link>
