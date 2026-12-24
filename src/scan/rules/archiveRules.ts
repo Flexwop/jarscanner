@@ -49,6 +49,12 @@ export function matchProblem(kind: ProblemKind, path: string): Match | null {
 }
 
 /** hasList: the loader has a list for nested jars */
+// Windows can't create a folder with one of these names, so tools fail on it
+const reserved = /(?:^|\/)(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])\//i;
+
+export const matchReservedName = (path: string): Match | null =>
+  reserved.test(path) ? match('ZIP-007', path, 'folder with a reserved name of Windows') : null;
+
 export const matchUndeclared = (path: string, hasList: boolean): Match =>
   match('FILE-004', path, 'jar that the metadata does not name', hasList ? 'low' : 'info');
 

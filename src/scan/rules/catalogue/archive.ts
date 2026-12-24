@@ -1,5 +1,5 @@
 import type { Indicator } from '../indicator';
-import { attack } from './sources';
+import { attack, mythStealer } from './sources';
 
 const zipFormat = {
   title: 'PKWARE: the ZIP format',
@@ -86,6 +86,17 @@ export const archiveIndicators = [
     legitimateUses: 'None known in mods or plugins.',
     evidence: ['file'],
     sources: [zipFormat, attack('T1027', 'Obfuscated Files or Information')],
+  },
+  {
+    id: 'ZIP-007',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Has a folder with a reserved name of Windows',
+    looksFor: 'Classes in a folder called CON, PRN, AUX, NUL, COM1 to COM9 or LPT1 to LPT9.',
+    why: 'Java can load them, but Windows cannot create such a folder, so unpacking the file for a closer look fails.',
+    legitimateUses: 'Obfuscators that give packages very short names.',
+    evidence: ['file'],
+    sources: [mythStealer],
   },
   {
     id: 'FILE-004',

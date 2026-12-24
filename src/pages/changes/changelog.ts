@@ -7,6 +7,17 @@ export interface Change {
 /** newest first */
 export const changelog: readonly Change[] = [
   {
+    date: '2026-12-25',
+    items: [
+      {
+        text: 'The Contents tab lists the web addresses that the code names, hidden ones first.',
+      },
+      {
+        text: 'New rules for VPN sign-ins, Java started without its safety check, a fake Java among the files of Windows, and folders that Windows cannot create.',
+      },
+    ],
+  },
+  {
     date: '2026-12-24',
     items: [
       {

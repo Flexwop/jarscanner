@@ -5,6 +5,7 @@ import type { Hiding } from '../bytecode/values';
 export type ContentsRequest =
   | { type: 'entries'; query: string; from: number }
   | { type: 'texts'; query: string; hidden: boolean; from: number }
+  | { type: 'addresses'; query: string; from: number }
   // by number, or by path and method of a finding
   | { type: 'class'; entry: number }
   | { type: 'class'; path: string; method: string | null }
@@ -100,6 +101,7 @@ export interface CodePage extends Page<CodeLine> {
 export interface Replies {
   entries: Page<EntryItem>;
   texts: Page<TextItem> & { incomplete: boolean };
+  addresses: Replies['texts'];
   class: ClassItem;
   members: Page<MemberItem>;
   code: CodePage;
@@ -134,6 +136,17 @@ const memberShape = shaped({
   ...{ number: isNumber, modifiers: isText, name: isText, descriptor: isText },
   detail: orNull(isText),
 });
+const texts = shaped({
+  ...page,
+  incomplete: isFlag,
+  items: listOf(
+    shaped({
+      ...{ text: isText, from: orNull(isText), path: isText, method: orNull(isText) },
+      ...{ offset: orNull(isNumber), count: isNumber },
+      hiding: orNull((value) => (hidings as readonly unknown[]).includes(value)),
+    }),
+  ),
+});
 const shapes: Record<RequestType, (value: unknown) => boolean> = {
   entries: shaped({
     ...page,
@@ -141,17 +154,8 @@ const shapes: Record<RequestType, (value: unknown) => boolean> = {
       shaped({ entry: isNumber, path: isText, size: isNumber, isClass: isFlag, isText: isFlag }),
     ),
   }),
-  texts: shaped({
-    ...page,
-    incomplete: isFlag,
-    items: listOf(
-      shaped({
-        ...{ text: isText, from: orNull(isText), path: isText, method: orNull(isText) },
-        ...{ offset: orNull(isNumber), count: isNumber },
-        hiding: orNull((value) => (hidings as readonly unknown[]).includes(value)),
-      }),
-    ),
-  }),
+  texts,
+  addresses: texts,
   class: shaped({
     ...{ entry: isNumber, path: isText, name: isText, kind: isText, parent: orNull(isText) },
     ...{ interfaces: listOf(isText), major: isNumber, sourceFile: orNull(isText) },

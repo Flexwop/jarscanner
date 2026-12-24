@@ -59,11 +59,23 @@ async function show(entries = classes) {
   );
 }
 const finding = (name: string) => screen.getByRole('group', { name });
-const openList = async (name: 'List of entries' | 'Texts in the code') => {
+const openList = async (
+  name: 'List of entries' | 'Texts in the code' | 'Addresses in the code',
+) => {
   fireEvent.click(screen.getByRole('tab', { name: 'Contents' }));
-  if (name === 'Texts in the code') await userEvent.click(screen.getByText(name));
+  if (name !== 'List of entries') await userEvent.click(screen.getByText(name));
 };
 const view = (name = 'com.example.Main') => screen.findByRole('region', { name });
+
+describe('the list of addresses', () => {
+  it('shows an address of the code as text, not as a link', async () => {
+    await show();
+    await openList('Addresses in the code');
+    expect(await screen.findByText('Search the addresses')).toBeTruthy();
+    const found = await screen.findAllByText('https://pastebin.com/raw/abcd1234');
+    expect(found.every((element) => element.closest('a') === null)).toBe(true);
+  });
+});
 
 describe('the code of a finding', () => {
   const show005 = () =>

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { Contents } from './contentsClient';
+import { AddressList } from './AddressList';
 import { EntryList } from './EntryList';
 import { TextList } from './TextList';
 import styles from './Contents.module.css';
@@ -14,6 +15,9 @@ export function ContentsLists({ contents }: { contents: Contents }) {
       </p>
       <OnOpen summary="List of entries" startsOpen>
         <EntryList contents={contents} />
+      </OnOpen>
+      <OnOpen summary="Addresses in the code">
+        <AddressList contents={contents} />
       </OnOpen>
       <OnOpen summary="Texts in the code">
         <TextList contents={contents} />

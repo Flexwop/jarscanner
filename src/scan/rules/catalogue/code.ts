@@ -9,6 +9,7 @@ import {
   stargazers,
   weedhack,
   zelix,
+  mythStealer,
 } from './sources';
 
 export const codeIndicators = [
@@ -75,6 +76,17 @@ export const codeIndicators = [
     legitimateUses: 'Server plugins that restart the machine on a schedule.',
     evidence: ['text'],
     sources: [attack('T1529', 'System Shutdown/Reboot')],
+  },
+  {
+    id: 'EXEC-007',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Starts Java without the check of its classes',
+    looksFor: 'The options -noverify, -Xverify:none and -XX:-BytecodeVerification.',
+    why: 'Java checks every class before it runs it. Without the check it also runs broken code that analysis tools cannot read.',
+    legitimateUses: 'Old start scripts that wanted a faster start.',
+    evidence: ['text'],
+    sources: [mythStealer],
   },
   {
     id: 'EXEC-003',

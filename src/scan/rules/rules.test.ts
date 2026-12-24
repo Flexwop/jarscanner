@@ -485,6 +485,22 @@ const cases: Record<RuleId, Case[]> = {
     ],
     ['a stored entry', null, { ...file('a.txt', 'a'), stored: true }],
   ],
+  'ZIP-007': [
+    ['a folder called NUL', 'medium', file('complexer/NUL/A.class', 'a')],
+    ['a class of that name', null, file('a/aux.class', 'a')],
+  ],
+  'CRED-012': [
+    ['the profiles', 'high', entry(text('\\OpenVPN Connect\\profiles'))],
+    ['the name alone', null, entry(text('NordVPN'))],
+  ],
+  'EXEC-007': [
+    ['the option', 'medium', entry(text('-Xverify:none'))],
+    ['another option', null, entry(text('-Xverify:all'))],
+  ],
+  'PERSIST-009': [
+    ['the fake', 'medium', entry(text('\\Microsoft\\Windows\\javaw.exe'))],
+    ['a real one', null, entry(text('\\Java\\bin\\javaw.exe'))],
+  ],
   'FILE-004': [
     ['not named', 'low', fabric('com.example.A'), entry(), file('lib/a.jar', jarWithClass)],
     ['whatever it is called', 'low', fabric('com.example.A'), file('a.bin', jarWithClass)],

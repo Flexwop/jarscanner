@@ -6,6 +6,7 @@ import { cutName, excerpt } from '../extract/excerpt';
 import type { Limits } from '../limits';
 import { JarIndex, type IndexedEntry } from './jarIndex';
 import { ClassNames } from './classNames';
+import { collectAddresses } from './addresses';
 import { calledMethods, describeInstruction } from './listing';
 import { classKind, fieldModifiers, methodModifiers } from './modifiers';
 import type {
@@ -34,6 +35,7 @@ export class JarContents {
   readonly texts = new TextIndex();
   #sorted: { number: number; entry: IndexedEntry }[] | null = null;
   #names: ClassNames | null = null;
+  #addresses: FoundText[] | null = null;
   #last: { number: number; classFile: ClassFile } | null = null;
 
   readonly isForComparison: boolean;
@@ -46,6 +48,7 @@ export class JarContents {
 
   forgetTexts(): void {
     this.texts.clear();
+    this.#addresses = null;
     this.places = new Map();
   }
 
@@ -56,6 +59,8 @@ export class JarContents {
         return this.#searchEntries(request.query.toLowerCase(), request.from);
       case 'texts':
         return this.#searchTexts(request.query.toLowerCase(), request.hidden, request.from);
+      case 'addresses':
+        return this.#searchAddresses(request.query.toLowerCase(), request.from);
       case 'class':
         if ('entry' in request) return this.#describeClass(request.entry, null);
         return 'owner' in request
@@ -92,6 +97,12 @@ export class JarContents {
 
   #searchTexts(query: string, hidden: boolean, from: number): Replies['texts'] {
     return pageOfTexts(this.texts.search(query, hidden), query, from, this.texts.incomplete);
+  }
+
+  #searchAddresses(query: string, from: number): Replies['addresses'] {
+    this.#addresses ??= collectAddresses(this.texts.search('', false));
+    const found = this.#addresses.filter(({ value }) => value.toLowerCase().includes(query));
+    return pageOfTexts(found, query, from, this.texts.incomplete);
   }
 
   async #read(number: number): Promise<ClassFile | null> {

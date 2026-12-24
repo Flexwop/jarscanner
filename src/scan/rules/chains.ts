@@ -38,6 +38,7 @@ const accounts = [
   'CRED-006',
   'CRED-009',
   'CRED-010',
+  'CRED-012',
 ] as const;
 const autostart = ['PERSIST-001', 'PERSIST-002', 'PERSIST-003', 'PERSIST-004'] as const;
 const addresses = ['NET-005', 'NET-006', 'NET-008', 'NET-009', 'NET-013'] as const;

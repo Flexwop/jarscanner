@@ -12,6 +12,7 @@ import { EntryPoints, modAnnotation } from '../graph/entryPoints';
 import { GraphClasses, type GraphLimits } from '../graph/graphClasses';
 import {
   matchProblem,
+  matchReservedName,
   matchSignature,
   matchTimes,
   matchUndeclared,
@@ -128,6 +129,8 @@ export class RuleRun {
     const className = name.replace(/^META-INF\/versions\/\d+\/|\.class\/?$/g, '');
     this.#classes.add(className);
     this.#add(matchPublishedClass(path, className));
+    const reservedName = matchReservedName(path);
+    if (reservedName) this.#add([reservedName]);
     if (!path.includes('!/')) this.#ownClasses.push(className);
   }
 

@@ -160,6 +160,16 @@ export const textRules: readonly TextRule[] = [
     id: 'CRED-010',
     pattern: /\bnetsh(?:\.exe)?\s+wlan\s+show\s+profiles?\b[^\n]{0,120}\bkey\s*=\s*clear\b/i,
   },
+  {
+    id: 'CRED-012',
+    pattern: path('(?:NordVPN|ProtonVPN)', String.raw`[^\n]{0,80}?user\.config\b`),
+  },
+  { id: 'CRED-012', pattern: path('OpenVPN Connect', 'profiles') },
+  {
+    id: 'EXEC-007',
+    pattern: /^(?:-noverify|-Xverify:none|-XX:-BytecodeVerification(?:Remote|Local))$/,
+  },
+  { id: 'PERSIST-009', pattern: path('Microsoft', 'Windows', String.raw`javaw?\.exe\b`) },
   { id: 'CRED-011', pattern: path('\\.ssh', 'id_(?:rsa|ed25519|ecdsa)\\b') },
   {
     id: 'PERSIST-007',

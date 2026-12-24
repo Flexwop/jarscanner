@@ -9,6 +9,10 @@ export const stargazers: Source = {
   title: 'Check Point Research: fake Minecraft mods on GitHub (2025)',
   url: 'https://research.checkpoint.com/2025/minecraft-mod-malware-stargazers/',
 };
+export const mythStealer: Source = {
+  title: 'devmihaylov: Myth Stealer in a counterfeit mod (2026)',
+  url: 'https://medium.com/@devmihaylov/myth-stealer-reversing-a-counterfeit-minecraft-mod-that-drops-a-commodity-java-rat-61dca36f07fd',
+};
 export const weedhack: Source = {
   title: 'McAfee Labs: WeedHack campaign (2026)',
   url: 'https://www.mcafee.com/blogs/other-blogs/mcafee-labs/weedhack-minecraft-malware-as-a-service-campaign-research/',

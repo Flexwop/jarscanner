@@ -9,6 +9,7 @@ import {
   weedhack,
   microStealer,
   weedhackSample,
+  mythStealer,
 } from './sources';
 
 const none = 'No common use in a mod or plugin is known.';
@@ -169,6 +170,17 @@ export const dataIndicators = [
     legitimateUses: 'Plugins that upload backups over SFTP with a key.',
     evidence: ['text'],
     sources: [attack('T1552.004', 'Unsecured Credentials: Private Keys')],
+  },
+  {
+    id: 'CRED-012',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Names the files of VPN programs',
+    looksFor: 'The settings of NordVPN and ProtonVPN, or the profiles of OpenVPN Connect.',
+    why: 'These files hold your sign-in to the VPN. A campaign with fake mods collected them.',
+    legitimateUses: none,
+    evidence: ['text'],
+    sources: [stargazers, attack('T1552.001', 'Unsecured Credentials: Credentials In Files')],
   },
   {
     id: 'SPY-001',
@@ -380,6 +392,17 @@ export const dataIndicators = [
     legitimateUses: 'Plugins that manage SSH access on purpose.',
     evidence: ['text'],
     sources: [attack('T1098.004', 'SSH Authorized Keys')],
+  },
+  {
+    id: 'PERSIST-009',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Names a Java program inside a folder of Windows',
+    looksFor: 'A path to java.exe or javaw.exe in a Microsoft\\Windows folder.',
+    why: 'Java is not installed there. A file in that place with that name looks like a part of Windows.',
+    legitimateUses: none,
+    evidence: ['text'],
+    sources: [mythStealer, attack('T1036.005', 'Masquerading: Match Legitimate Resource Name')],
   },
   {
     id: 'DEF-001',

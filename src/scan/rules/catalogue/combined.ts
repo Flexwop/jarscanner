@@ -21,6 +21,7 @@ export const combinedIndicators = [
       'CRED-006',
       'CRED-009',
       'CRED-010',
+      'CRED-012',
       'NET-001',
       'NET-003',
       'NET-004',
