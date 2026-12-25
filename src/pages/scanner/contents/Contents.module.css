@@ -217,7 +217,8 @@
 }
 
 .java .marked {
-  display: inline-block;
+  display: block;
+  width: max-content;
   min-width: 100%;
   background: var(--bg);
   border-block: var(--border-width) solid var(--accent);
