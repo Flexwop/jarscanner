@@ -33,7 +33,8 @@ const { values, positionals } = parseArgs({
   },
   allowPositionals: true,
 });
-const levels = failing[values['fail-on']] ?? stop(usage);
+const failOn = values['fail-on'];
+const levels = (Object.hasOwn(failing, failOn) && failing[failOn]) || stop(usage);
 if (positionals.length === 0) stop(usage);
 
 /** @param {string} path @returns {Promise<string[]>} */

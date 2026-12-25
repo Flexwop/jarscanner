@@ -1,5 +1,5 @@
 import type { Evidence } from '../../scan/findings';
-import { describeReport } from '../../scan/rules/published';
+import { describeReport } from '../../scan/rules/fileReports';
 import { displayText } from './displayText';
 import { methodName, shortMethod } from './methodName';
 import { formatNumber } from './numbers';

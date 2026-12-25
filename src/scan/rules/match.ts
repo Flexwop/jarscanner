@@ -11,6 +11,8 @@ export type FactId =
   | 'opens-socket'
   | 'program-name'
   | 'jar-name'
+  // `javaw.exe`
+  | 'java-program'
   // LOAD-002 from bytes, without URLClassLoader
   | 'defines'
   // archive in memory

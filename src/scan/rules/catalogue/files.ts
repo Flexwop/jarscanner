@@ -189,6 +189,18 @@ export const fileIndicators = [
     sources: [silentnet, weedhack, stargazers, fractureiser],
   },
   {
+    id: 'IOC-002',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Is a file that was named in a report',
+    looksFor:
+      'The SHA-256 or SHA-1 of the file, of a jar or a Windows program in it, compared with those at the end of this page.',
+    why: 'Researchers described exactly this file.',
+    legitimateUses: 'None. A report can be wrong, so read it.',
+    evidence: ['file'],
+    sources: [stargazers, fractureiser, weedhack],
+  },
+  {
     id: 'META-002',
     severity: 'medium',
     title: 'Declared entry point is missing',

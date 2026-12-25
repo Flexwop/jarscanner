@@ -2,7 +2,7 @@
 // node scripts/scan-corpus.mjs [--all] [--without-published] <folder or jar>...
 // --all also lists Low and Info in full
 // --markdown prints a table with one column per folder, without jar names
-// --without-published turns off IOC-001, to see what the other rules find alone
+// --without-published turns off IOC-001 and IOC-002, to see what the other rules find alone
 import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
@@ -28,15 +28,18 @@ async function findJars(path) {
     .sort();
 }
 
-// Replaces src/scan/rules/published.ts. Counts its uses, otherwise a moved file would go
+// Replaces published.ts and knownHashes.ts in src/scan/rules/. Counts its uses, otherwise a moved file would go
 // unnoticed.
 const withoutPublished = {
   name: 'without-published',
   used: 0,
   /** @param {string} id */
   load(id) {
-    if (!id.replaceAll('\\', '/').endsWith('/src/scan/rules/published.ts')) return null;
+    const path = id.replaceAll('\\', '/');
+    const isFiles = path.endsWith('/src/scan/rules/knownHashes.ts');
+    if (!isFiles && !path.endsWith('/src/scan/rules/published.ts')) return null;
     withoutPublished.used += 1;
+    if (isFiles) return 'export const matchKnownFile = () => [];';
     return `export const reports = [];
       export const publishedText = /(?!)/;
       export const findReport = () => null;
@@ -60,7 +63,7 @@ async function loadScan() {
         rollupOptions: { input: ['scanJar', 'limits'].map((name) => `src/scan/${name}.ts`) },
       },
     });
-    if (!usesPublished && withoutPublished.used === 0) {
+    if (!usesPublished && withoutPublished.used < 2) {
       throw new Error('The published marks could not be switched off.');
     }
     const { scanJar } = await import(pathToFileURL(join(outDir, 'scanJar.js')).href);

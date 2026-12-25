@@ -1,0 +1,58 @@
+name: Scan Minecraft mods and plugins
+description: Checks the jars of a folder with the rules of scanner.flexwop.studio. Nothing is run or uploaded.
+author: Flexwop
+
+inputs:
+  path:
+    description: Folder or .jar file, seen from the workspace. One per line if there are several.
+    required: true
+  fail-on:
+    description: The step fails if a finding has this severity or a higher one. high, medium or never.
+    default: high
+
+runs:
+  using: composite
+  steps:
+    - name: Look for Node
+      id: node
+      shell: bash
+      run: |
+        if node -e 'const [a, b] = process.versions.node.split("."); process.exit(a > 22 || (a == 22 && b >= 12) ? 0 : 1)' 2>/dev/null
+        then echo 'found=true' >> "$GITHUB_OUTPUT"
+        else echo 'found=false' >> "$GITHUB_OUTPUT"
+        fi
+
+    - if: steps.node.outputs.found == 'false'
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 22
+
+    - name: Install the scanner
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: npm --prefix "$ACTION_PATH" ci --ignore-scripts --no-audit --no-fund
+
+    - name: Scan
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        paths=()
+        while IFS= read -r path || [ -n "$path" ]; do
+          if [ -n "$path" ]; then paths+=("$path"); fi
+        done <<< "$SCAN_PATH"
+        if [ ${#paths[@]} -eq 0 ]; then echo 'The input path is empty.' >&2; exit 2; fi
+        # texts of a jar could look like commands for the runner
+        token="$(node -p 'crypto.randomUUID()')"
+        echo "::stop-commands::$token"
+        status=0
+        node "$ACTION_PATH/scripts/scan.mjs" "--fail-on=$FAIL_ON" -- "${paths[@]}" || status=$?
+        echo "::$token::"
+        exit "$status"
+
+branding:
+  icon: search
+  color: gray-dark

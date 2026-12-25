@@ -86,10 +86,48 @@ export default function HowItWorks() {
         only once in the whole file. Parts that exchange other data through a field or a file,
         without a common method, are not connected. The token of the game and the content of account
         files are the exception, they are followed themselves.{' '}
-        <Link href="/rules/#secrets">How, and where that ends</Link>. If the calls cannot be
+        <Link href="/how-it-works/#secrets">How, and where that ends</Link>. If the calls cannot be
         followed, the page looks for parts in the same class or package instead and says so.
       </p>
 
+      <h3 id="secrets">Following a sign-in</h3>
+      <p>
+        For <Link href="/rules/#CHAIN-001">CHAIN-001</Link>, the scan starts where the code gets the
+        token of the game or opens an account file. It follows whatever is made from it: a longer
+        text, an encoded or encrypted one, a list, a request. That goes into other methods and back,
+        into fields and every method that reads them, and into code that runs later. It ends where
+        the secret is written to a connection or sent with a request. A helper that sends one thing
+        to Mojang and another one elsewhere is looked at once for each.
+      </p>
+      <p>This is where it ends without an answer, so a secret can still get out unseen:</p>
+      <ul className={styles.list}>
+        <li>
+          through a file, a database, the clipboard, another program, a native library or a message
+          to the game server you are on;
+        </li>
+        <li>
+          through a method that is chosen while the code runs: by a name that is not known, by one
+          of more than eight possible classes, or by a method of the file (REFL-002);
+        </li>
+        <li>
+          through a library that the scan does not know by name, if it neither gives back what it
+          got nor is called like something that sends;
+        </li>
+        <li>
+          through a condition: code that looks at each letter and sends another one for it passes on
+          the token without a value going from one to the other;
+        </li>
+        <li>
+          when it takes more than 12 calls one inside the other, or more steps than a scan has.
+        </li>
+      </ul>
+      <p>
+        Fields are not told apart by object. If two objects of one class have two addresses, both
+        count for both. An ordinary mod can get a Medium finding from that. The scan takes for
+        granted that the token is in the right place in anything that belongs to Minecraft or
+        Mojang’s own libraries. If the token could not be followed to its end, the rule falls back
+        to parts that are only a few calls apart, and the finding says so.
+      </p>
       <h3 id="hidden-texts">Working out hidden texts</h3>
       <p>
         Some code hides its texts. The page calculates with the numbers and texts it knows and
@@ -151,6 +189,12 @@ export default function HowItWorks() {
         prints them. This is not source code, but it is exactly what is in the file. Tools that turn
         it back into source code have to guess and can be misled. If a called method is in the file,
         you can jump to it and back. Texts such as settings open as they are.
+      </p>
+      <p>
+        “Show as Java (simplified)” writes a method with if, loops, switch and try, rebuilt from the
+        jumps of the bytecode. A part only gets brackets if nothing jumps into its middle. Where
+        that is not so, a goto or a comment says where the code goes on. Names of variables are made
+        up, and a boolean kept in one can show as 0 or 1.
       </p>
       <p>
         Characters that cannot be seen or that turn the text around are written as numbers, such as
@@ -310,7 +354,9 @@ export default function HowItWorks() {
       <p>
         A hash is a short number computed from the whole file. Two files with the same SHA-256 have
         the same content, so you can compare it with one the author has published. SHA-1 and MD5 are
-        older and can be forged. They are only here because some sites still list them. The link to
+        older and can be forged. They are only here because some sites still list them. The scan
+        compares the file, jars inside it and Windows programs in it with the hashes in{' '}
+        <Link href="/rules/#known-files">published reports</Link>, in your browser. The link to
         VirusTotal sends the SHA-256 when you click it, and never the file.
       </p>
       <p>

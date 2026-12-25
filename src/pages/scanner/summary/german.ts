@@ -27,6 +27,9 @@ const phrases: Record<RuleId, string | null> = {
   'EXEC-006': 'deinen Computer ausschalten oder neu starten',
   'EXEC-007': 'Java starten, ohne dessen Code prüfen zu lassen',
   'EXEC-008': 'Code in andere Programme einschleusen',
+  'EXEC-009': 'mit einem Werkzeug von Windows Dateien herunterladen oder entpacken',
+  'EXEC-010': 'eine ganze Festplatte löschen oder das System zum Absturz bringen',
+  'EXEC-011': 'sich selbst noch einmal als eigenes Programm starten',
   'DEF-001': 'den Schutz von Windows verändern',
   'DEF-002': 'nach Werkzeugen suchen, mit denen man Programme untersucht, etwa Wireshark',
   'DEF-003': 'Dateien verstecken, sodass du sie in ihrem Ordner nicht siehst',
@@ -34,6 +37,8 @@ const phrases: Record<RuleId, string | null> = {
   'DEF-006': 'sich selbst löschen, um Spuren zu verwischen',
   'DEF-007': 'die Sicherungen von Windows löschen',
   'DEF-008': 'die Protokolle von Windows leeren',
+  'DEF-009': 'verhindern, dass der Task-Manager und andere Werkzeuge von Windows starten',
+  'DEF-010': 'abfragen, welche Schutzprogramme du hast',
   'CRED-001': 'das Anmelde-Token des laufenden Spiels auslesen',
   'CRED-002': 'die Kontodateien von Minecraft-Launchern auslesen',
   'CRED-003': 'die Anmeldung der Discord-App auslesen',
@@ -46,6 +51,8 @@ const phrases: Record<RuleId, string | null> = {
   'CRED-010': 'deine gespeicherten WLAN-Passwörter auslesen',
   'CRED-011': 'deine privaten SSH-Schlüssel auslesen',
   'CRED-012': 'deine VPN-Anmeldung auslesen',
+  'CRED-013': 'sich die Rechte des Windows-Prozesses nehmen, der Anmeldungen prüft',
+  'CRED-014': 'nach Dateien suchen, deren Name nach Passwort oder Wallet klingt',
   'LOAD-001': 'Code nachladen und ausführen',
   'LOAD-002': 'während des Laufens Klassen laden oder erzeugen',
   'LOAD-003': 'Code im Arbeitsspeicher entpacken und ausführen, ohne ihn als Datei zu speichern',
@@ -54,6 +61,7 @@ const phrases: Record<RuleId, string | null> = {
   'LOAD-006': 'aus den Pixeln eines Bildes Code machen',
   'LOAD-007': 'Code in ein anderes laufendes Java-Programm laden',
   'LOAD-008': 'ein Plugin herunterladen und auf dem Server starten',
+  'LOAD-009': 'ein Skript herunterladen und ausführen',
   'DESER-001':
     'Der Code baut Java-Objekte aus dem, was ein Spieler oder Server schickt. Das können andere ausnutzen.',
   'REFL-001': 'eine Methode aufrufen, deren Namen er versteckt',
@@ -66,12 +74,18 @@ const phrases: Record<RuleId, string | null> = {
     'Ein Eintrag der Datei kann eine gepackte native Bibliothek sein, die versteckt, was sie ist.',
   'NATIVE-006':
     'Ein enthaltenes Windows-Programm kann Passwörter oder Schlüssel lesen oder Dateien laden.',
+  'NATIVE-007':
+    'Methoden der Datei wurden in nativen Code umgewandelt, in den diese Prüfung nicht schauen kann.',
   'OBF-001': null,
   'OBF-002': null,
   'OBF-003': null,
   'OBF-004': 'Daten mit einem Schlüssel entschlüsseln, der in der Datei liegt',
   'OBF-005': null,
   'OBF-006': null,
+  'OBF-007':
+    'etwas Ernstes in einer Methode tun, die vor Werkzeugen zum Lesen von Code versteckt ist',
+  'OBF-008':
+    'Die Datei hat eine Methode mit einem Namen, wie ihn der Angriff fractureiser vergeben hat.',
   'SCAN-003': null,
   'SCAN-004': null,
   'NET-001': 'sich mit dem Internet verbinden',
@@ -96,6 +110,7 @@ const phrases: Record<RuleId, string | null> = {
   'SPY-006': 'die Kamera benutzen',
   'SPY-007': 'für dich die Maus bewegen und tippen',
   'SPY-008': 'ein Programm einrichten, das deinen Computer fernsteuert',
+  'SPY-009': 'über dein Mikrofon aufnehmen',
   'MINE-001': 'für jemand anderen Kryptowährung schürfen',
   'PERSIST-001': 'ein Programm einrichten, das mit dem Computer startet',
   'PERSIST-002': 'ein Programm einrichten, das mit dem Computer startet',
@@ -106,6 +121,7 @@ const phrases: Record<RuleId, string | null> = {
   'PERSIST-007': 'ein Konto anlegen oder Remotedesktop öffnen',
   'PERSIST-008': 'ändern, wer sich per SSH anmelden darf',
   'PERSIST-009': 'sich als Teil von Windows ausgeben',
+  'PERSIST-010': 'ein Programm einrichten, das mit dem Computer startet',
   'FILE-001': 'Die Datei enthält ein Skript, das Minecraft selbst nie ausführt.',
   'FILE-002': 'Ein Eintrag der Datei ist nicht das, was sein Name sagt.',
   'FILE-003': 'Die Datei hat Code unter einem Namen, der nicht nach Code aussieht.',
@@ -118,6 +134,7 @@ const phrases: Record<RuleId, string | null> = {
   'ZIP-005': 'Die Datei hat Einträge, deren Pfad aus ihrem Ordner herausführt.',
   'ZIP-006': 'Die Datei hat Einträge, die Java selbst nicht öffnen kann.',
   'ZIP-007': 'Die Datei hat Ordner, die Windows nicht anlegen kann.',
+  'ZIP-008': 'Die Datei hat einen Eintrag, der beim Entpacken riesig wird.',
   'SIG-001': null,
   'SIG-002': 'Die Datei wurde geändert, nachdem ihr Autor sie signiert hat.',
   'TIME-001': null,
@@ -141,6 +158,7 @@ const phrases: Record<RuleId, string | null> = {
   'MAN-003': 'Die Datei lässt Java Klassen von außerhalb ihres Ordners laden.',
   'NAME-001': 'Der Name der Datei ist irreführend.',
   'IOC-001': 'Die Datei hat etwas mit Dateien gemeinsam, die Forscher gemeldet haben.',
+  'IOC-002': 'Forscher haben genau diese Datei oder eine darin in einem Bericht genannt.',
 };
 
 const maxShown = 6;
@@ -214,10 +232,14 @@ export const germanSteps: Record<StepKey, string> = {
   ssh: 'SSH: neue Schlüssel erzeugen und die alten sowie unbekannte von jedem Server entfernen.',
   vpn: 'VPN: das Passwort des VPN-Kontos ändern.',
   autostart:
-    'Programme, die von selbst starten: Autostart und geplante Aufgaben auf unbekannte Einträge prüfen. Discord deinstallieren und neu installieren.',
+    'Programme, die von selbst starten: Autostart, Dienste und geplante Aufgaben auf unbekannte Einträge prüfen. Discord deinstallieren und neu installieren.',
   launcher: 'Launcher: Java-Argumente entfernen, die du nicht selbst gesetzt hast.',
   accounts:
-    'Windows: nach Konten suchen, die du nicht angelegt hast, und Remotedesktop ausschalten.',
+    'Windows: nach Konten suchen, die du nicht angelegt hast, und Remotedesktop ausschalten. Auf einem Linux-Server auch die Gruppe sudo prüfen.',
+  tools:
+    'Gesperrte Werkzeuge: Wenn der Task-Manager oder der Registrierungs-Editor nicht startet, ist die Sperre noch da. Lass sie von jemandem entfernen, der sich auskennt, oder setz Windows neu auf.',
+  backup:
+    'Dateien: Wenn welche fehlen, benutze diesen Datenträger nicht weiter und stell sie auf einem anderen Gerät aus einer Sicherung wieder her.',
   defender:
     'Windows-Sicherheit: Ausnahmen entfernen, die du nicht hinzugefügt hast, und den Schutz wieder einschalten.',
   jars: 'Andere Jars: solcher Code kann sie verändern. Lösche deine Mods und Plugins und lade sie neu von den offiziellen Seiten.',

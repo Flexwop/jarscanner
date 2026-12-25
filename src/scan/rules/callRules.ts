@@ -16,6 +16,7 @@ export type CallFact =
   | 'SPY-003'
   | 'SPY-006'
   | 'SPY-007'
+  | 'SPY-009'
   | 'CRED-008'
   | 'sets-clipboard'
   | 'loads-plugin'
@@ -33,6 +34,9 @@ export type CallFact =
   | 'LOAD-007'
   | 'sends-command'
   | 'reads-pixels'
+  // script engines
+  | 'runs-script'
+  | 'silences-log'
   // writes into a program that it started
   | 'feeds-process'
   | 'writes';
@@ -68,10 +72,24 @@ const calls: Record<string, CallFact> = {
 
   'org/jnativehook/GlobalScreen.registerNativeHook': 'SPY-003',
   'com/github/kwhat/jnativehook/GlobalScreen.registerNativeHook': 'SPY-003',
+  // kristian/system-hook
+  'lc/kra/system/keyboard/GlobalKeyboardHook.<init>': 'SPY-003',
   'com/github/sarxos/webcam/Webcam.getDefault': 'SPY-006',
   'com/github/sarxos/webcam/Webcam.getWebcams': 'SPY-006',
   'org/opencv/videoio/VideoCapture.<init>': 'SPY-006',
   'org/bytedeco/javacv/OpenCVFrameGrabber.<init>': 'SPY-006',
+
+  'javax/sound/sampled/TargetDataLine.open': 'SPY-009',
+  'javax/sound/sampled/TargetDataLine.read': 'SPY-009',
+  'javax/sound/sampled/AudioSystem.getTargetDataLine': 'SPY-009',
+
+  'javax/script/ScriptEngine.eval': 'runs-script',
+  'groovy/lang/GroovyShell.evaluate': 'runs-script',
+  'groovy/lang/GroovyShell.parse': 'runs-script',
+  'org/mozilla/javascript/Context.evaluateString': 'runs-script',
+  'org/mozilla/javascript/Context.evaluateReader': 'runs-script',
+
+  'java/util/logging/Logger.setUseParentHandlers': 'silences-log',
 
   'org/bukkit/plugin/PluginManager.loadPlugin': 'loads-plugin',
   'org/bukkit/plugin/PluginLoader.loadPlugin': 'loads-plugin',

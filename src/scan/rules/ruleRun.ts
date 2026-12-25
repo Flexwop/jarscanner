@@ -11,6 +11,7 @@ import { CallGraph } from '../graph/callGraph';
 import { EntryPoints, modAnnotation } from '../graph/entryPoints';
 import { GraphClasses, type GraphLimits } from '../graph/graphClasses';
 import {
+  matchHuge,
   matchProblem,
   matchReservedName,
   matchSignature,
@@ -24,6 +25,8 @@ import { matchPicture } from './pictureRules';
 import { findChains, isUnreached } from './chains';
 import { matchClass, matchSharedFacts, matchText } from './classRules';
 import { matchEntrypoints } from './entrypointRules';
+import { matchKnownFile, type FileHashes } from './knownHashes';
+import { matchMethods, matchNativeTool } from './methodRules';
 import { matchPublishedClass } from './published';
 import { matchFile, matchStoredKey, matchPacked, matchWindowsProgram } from './fileRules';
 import { isPackFile, matchPack } from './packRules';
@@ -109,6 +112,15 @@ export class RuleRun {
     this.#add(matchPicture(path, bytes));
   }
 
+  addHuge(path: string, size: number, packed: number): void {
+    this.#add(matchHuge(path, size, packed));
+  }
+
+  // the whole jar has no path
+  addHashes(path: string, hashes: FileHashes): void {
+    this.#add(matchKnownFile(path, hashes));
+  }
+
   addProblem(kind: ProblemKind, path: string): void {
     const match = matchProblem(kind, path);
     if (match) this.#add([match]);
@@ -132,7 +144,7 @@ export class RuleRun {
     const name = path.slice(path.lastIndexOf('!/') + 1).replace(/^\//, '');
     const className = name.replace(/^META-INF\/versions\/\d+\/|\.class\/?$/g, '');
     this.#classes.add(className);
-    this.#add(matchPublishedClass(path, className));
+    this.#add([...matchPublishedClass(path, className), ...matchNativeTool(path, className)]);
     const reservedName = matchReservedName(path);
     if (reservedName) this.#add([reservedName]);
     if (!path.includes('!/')) this.#ownClasses.push(className);
@@ -144,6 +156,7 @@ export class RuleRun {
     this.#add([
       ...matchClass(path, facts),
       ...matchTrust(path, classFile),
+      ...matchMethods(path, classFile),
       ...matchServer(path, classFile, facts),
       ...matchSelfSpread(path, classFile, facts),
     ]);

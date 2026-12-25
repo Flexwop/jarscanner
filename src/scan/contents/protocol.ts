@@ -100,9 +100,11 @@ export interface CodePage extends Page<CodeLine> {
 }
 
 export interface JavaLine {
-  // of the instruction that ends the statement
+  // of the instruction that ends the statement, -1 if it only has brackets or a label
   offset: number;
   text: string;
+  // brackets around it
+  depth: number;
 }
 
 export interface JavaPage {
@@ -190,7 +192,7 @@ const shapes: Record<RequestType, (value: unknown) => boolean> = {
   }),
   text: shaped({ path: isText, text: isText, total: isNumber }),
   java: shaped({
-    lines: listOf(shaped({ offset: isNumber, text: isText })),
+    lines: listOf(shaped({ offset: isNumber, text: isText, depth: isNumber })),
     ...{ complete: isFlag, isCut: isFlag },
   }),
 };

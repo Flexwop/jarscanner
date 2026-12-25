@@ -56,6 +56,47 @@ export const blurry: Source = {
   url: 'https://blog.mmpa.info/posts/blurry-backdoor',
 };
 
+/** read on 25 Dec 2026, like the ones after it */
+export const solar: Source = {
+  title: 'Plattio: Solar, a jar infector on Minecraft servers (2026)',
+  url: 'https://gist.github.com/Plattio/d40f53c2e9f962746f3c01a1a244b9e4',
+};
+
+export const darkAtlas: Source = {
+  title: 'Dark Atlas: LoaderClient of WeedHack (2026)',
+  url: 'https://darkatlas.io/blog/loaderclient-malware-analysis-how-weedhack-uses-ethereum-smart-contracts-for-resilient-c2-infrastructure',
+};
+
+export const dupeMod: Source = {
+  title: 'thereallo: that Minecraft dupe mod (2026)',
+  url: 'https://thereallo.dev/blog/this-minecraft-dupe-mod-is-a-rat',
+};
+
+export const grimClient: Source = {
+  title: 'Broshan1337: a fake Grim Client (2026)',
+  url: 'https://github.com/Broshan1337/fake-grim-client-silentnet-analysis',
+};
+
+export const detraced: Source = {
+  title: 'DeTraced: a Minecraft RAT run by a Discord bot',
+  url: 'https://detraced.org/posts/just-another-minecraft-rat/',
+};
+
+export const strrat: Source = {
+  title: 'G DATA: STRRAT (2020)',
+  url: 'https://www.gdatasoftware.com/blog/strrat-crimson',
+};
+
+export const adwind: Source = {
+  title: 'Trend Micro: a version of Adwind (2017)',
+  url: 'https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/java_adwind.jejpdi',
+};
+
+export const sayler: Source = {
+  title: 'Cyble: Sayler RAT (2023)',
+  url: 'https://cyble.com/blog/new-java-based-sayler-rat-targets-polish-speaking-users/',
+};
+
 /** read on 22 Dec 2026 */
 export const zelix: Source = {
   title: 'Zelix KlassMaster: Reference Obfuscation Tutorial',

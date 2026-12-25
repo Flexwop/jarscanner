@@ -73,3 +73,7 @@
     gap: var(--space-3);
   }
 }
+
+.hashes {
+  overflow-wrap: anywhere;
+}

@@ -33,6 +33,7 @@ class Pool {
 /** only read by the scanner, never run */
 export class CodeBuilder {
   readonly bytes: number[] = [];
+  readonly handlers: Uint8Array[] = [];
   readonly #pool: Pool;
   readonly bootstraps: Uint8Array[];
 
@@ -47,6 +48,12 @@ export class CodeBuilder {
   }
   #indexed(opcode: number, index: number): this {
     return this.op(opcode, index >> 8, index);
+  }
+  /** an entry of the exception table, null catches everything */
+  catching(start: number, end: number, at: number, type: string | null): this {
+    const index = type === null ? 0 : this.#pool.className(type);
+    this.handlers.push(concat(...[start, end, at, index].map(u2)));
+    return this;
   }
   /** ldc_w */
   text(text: string): this {
@@ -153,9 +160,13 @@ interface ClassOptions {
   constants?: Record<string, string>;
 }
 
-const flags: Record<string, number> = { private: 0x0002, static: 0x0008, native: 0x0100 };
+const flags: Record<string, number> = {
+  ...{ private: 0x0002, static: 0x0008, native: 0x0100 },
+  // and synthetic
+  bridge: 0x1040,
+};
 
-/** methods as `name(descriptor)`, with `private`, `static` or `native` in front if needed */
+/** methods as `name(descriptor)`, with one of `flags` in front if needed */
 export function codeClass(
   name: string,
   methods: Record<string, Body>,
@@ -175,7 +186,13 @@ export function codeClass(
     const bytes = Uint8Array.from(code.bytes);
     return flaggedMember(
       ...([access, ...names] as const),
-      attribute(pool.utf8('Code'), concat(u2(20), u2(20), u4(bytes.length), bytes, u2(0), u2(0))),
+      attribute(
+        pool.utf8('Code'),
+        concat(
+          ...[u2(20), u2(20), u4(bytes.length), bytes],
+          ...[u2(code.handlers.length), ...code.handlers, u2(0)],
+        ),
+      ),
     );
   });
   const { annotation, parent, interfaces = [], constants = {} } = options;

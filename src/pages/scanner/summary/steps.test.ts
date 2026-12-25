@@ -23,7 +23,10 @@ describe('the steps after running a file', () => {
   });
 
   it('never sounds like a verdict', () => {
-    const every = ['CRED-001', 'CRED-006', 'CRED-012', 'PERSIST-006', 'DEF-001'];
+    const every = [
+      ...['CRED-001', 'CRED-006', 'CRED-012', 'PERSIST-006', 'PERSIST-007', 'DEF-001'],
+      ...['DEF-009', 'EXEC-010'],
+    ];
     const steps = stepsFor(every.map((id) => finding(id, 'high')));
     const text = steps.map((step) => step.text).join(' ');
     expect(text.replaceAll('full virus scan', '')).not.toMatch(

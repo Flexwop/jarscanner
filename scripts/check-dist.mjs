@@ -337,8 +337,10 @@ function checkFunctions() {
     'netlify.toml: no folder for functions',
   );
   // VirusTotal keys are 64 hex digits
+  const known = new Set(all(read(join(root, 'src/scan/rules/knownFiles.ts')), /'([0-9a-f]{64})'/g));
   for (const file of files.filter((name) => /\.(?:js|html|css|txt|xml)$/.test(name))) {
-    check(!/\b[0-9a-f]{64}\b/i.test(read(file)), `${relative(dist, file)}: has a possible key`);
+    const keys = all(read(file), /\b([0-9a-f]{64})\b/gi).filter((key) => !known.has(key));
+    check(keys.length === 0, `${relative(dist, file)}: has a possible key`);
   }
 }
 

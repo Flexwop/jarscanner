@@ -11,6 +11,11 @@ import {
   weedhackSample,
   mythStealer,
   xarid,
+  adwind,
+  grimClient,
+  sayler,
+  solar,
+  strrat,
 } from './sources';
 
 const none = 'No common use in a mod or plugin is known.';
@@ -48,11 +53,11 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names account files of Minecraft launchers',
     looksFor:
-      'launcher_accounts.json, launcher_msa_credentials.bin, microsoft_accounts.json, or accounts.json together with the folder of a launcher (Lunar, Feather, LabyMod, Prism, PolyMC, MultiMC, Technic).',
+      'launcher_accounts.json, launcher_msa_credentials.bin, microsoft_accounts.json, or accounts.json together with the folder of a launcher (Lunar, Feather, LabyMod, Prism, PolyMC, MultiMC, Technic, Badlion), or app.db of the Modrinth App.',
     why: 'These files hold the login of your Minecraft and Microsoft account. A mod gets its session from the game and does not need them.',
     legitimateUses: 'Account switchers and tools that import accounts from another launcher.',
     evidence: ['text'],
-    sources: [fractureiser, stargazers],
+    sources: [fractureiser, stargazers, weedhackSample],
   },
   {
     id: 'CRED-003',
@@ -81,13 +86,14 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names files of cryptocurrency wallets',
     looksFor:
-      'wallet.dat, exodus.wallet, the data folders of Electrum, Ethereum, Exodus or Atomic, or the browser extension number of MetaMask. Also the store ids of the wallet extensions MetaMask, Phantom, Coinbase, TronLink and Binance.',
+      'wallet.dat, exodus.wallet, the data folders of Electrum, Ethereum, Exodus or Atomic, or the browser extension number of MetaMask. Also the store ids of the wallet extensions MetaMask, Phantom, Coinbase, TronLink, Trust Wallet and Binance, and the folder in which browsers keep the data of extensions.',
     why: 'Whoever copies these files can try to empty the wallet.',
     legitimateUses: none,
     evidence: ['text'],
     sources: [
       stargazers,
       fractureiser,
+      microStealer,
       {
         title: 'Chrome Web Store: MetaMask, for its extension number',
         url: 'https://chromewebstore.google.com/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn',
@@ -99,11 +105,11 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names account files of other programs',
     looksFor:
-      'The tdata folder of Telegram Desktop, loginusers.vdf of Steam, recentservers.xml and sitemanager.xml of FileZilla, the stream key of OBS or the profiles of Thunderbird. Also the sign-in cookie of Roblox.',
+      'The tdata folder of Telegram Desktop, loginusers.vdf of Steam, recentservers.xml and sitemanager.xml of FileZilla, the stream key of OBS, the profiles of Thunderbird or the passwords of Outlook and Foxmail. Also the sign-in cookie of Roblox.',
     why: 'They hold sign-ins or passwords of programs that have nothing to do with Minecraft.',
     legitimateUses: none,
     evidence: ['text'],
-    sources: [stargazers],
+    sources: [stargazers, strrat, grimClient],
   },
   {
     id: 'CRED-007',
@@ -177,11 +183,36 @@ export const dataIndicators = [
     added: '2026-12-25',
     severity: 'high',
     title: 'Names the files of VPN programs',
-    looksFor: 'The settings of NordVPN and ProtonVPN, or the profiles of OpenVPN Connect.',
+    looksFor:
+      'The settings of NordVPN and ProtonVPN, the profiles of OpenVPN Connect, or the command that shows the account of Mullvad.',
     why: 'These files hold your sign-in to the VPN. A campaign with fake mods collected them.',
     legitimateUses: none,
     evidence: ['text'],
     sources: [stargazers, attack('T1552.001', 'Unsecured Credentials: Credentials In Files')],
+  },
+  {
+    id: 'CRED-013',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Borrows the rights of the Windows sign-in process',
+    looksFor:
+      'lsass.exe together with SeDebugPrivilege, RunAsPPL or ImpersonateLoggedOnUser in one class.',
+    why: 'It opens what Windows keeps from ordinary programs. MicroStealer does it.',
+    legitimateUses: none,
+    evidence: ['text'],
+    sources: [microStealer, attack('T1134.001', 'Token Impersonation/Theft')],
+  },
+  {
+    id: 'CRED-014',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Looks for files that sound like passwords',
+    looksFor:
+      'In one class, the words password, wallet or crypto, seed or private key, and 2fa or backup.',
+    why: 'WeedHack searches for files with such names.',
+    legitimateUses: 'Filters for logs.',
+    evidence: ['text'],
+    sources: [weedhackSample],
   },
   {
     id: 'SPY-001',
@@ -211,7 +242,7 @@ export const dataIndicators = [
     severity: 'medium',
     title: 'Listens to the keyboard outside the game',
     looksFor:
-      'Calls that start the library JNativeHook, or SetWindowsHookEx and GetAsyncKeyState of Windows as a call or text. The libraries themselves do not count.',
+      'Calls that start the libraries JNativeHook or System Hook, or SetWindowsHookEx and GetAsyncKeyState of Windows as a call or text. The libraries themselves do not count.',
     why: 'It sees every key, also passwords in a browser. Recording keys is among what WeedHack sells to its customers.',
     legitimateUses:
       'Mods with keys that work while the game is in the background, such as those for music or recording. The game itself tells a mod about keys only while its window is in front.',
@@ -222,6 +253,7 @@ export const dataIndicators = [
         title: 'JNativeHook: what it does',
         url: 'https://github.com/kwhat/jnativehook',
       },
+      strrat,
       attack('T1056.001', 'Keylogging'),
     ],
   },
@@ -286,6 +318,20 @@ export const dataIndicators = [
     sources: [xarid, attack('T1219', 'Remote Access Tools')],
   },
   {
+    id: 'SPY-009',
+    added: '2026-12-25',
+    severity: 'low',
+    title: 'Records from the microphone',
+    looksFor: 'Calls of TargetDataLine.',
+    why: 'It hears what is said in the room.',
+    legitimateUses: 'Voice chat, and mods that react to your voice.',
+    evidence: ['call'],
+    sources: [
+      attack('T1123', 'Audio Capture'),
+      javadoc('java.desktop/javax/sound/sampled/TargetDataLine'),
+    ],
+  },
+  {
     id: 'MINE-001',
     added: '2026-12-23',
     severity: 'high',
@@ -330,7 +376,7 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Starts with Linux: systemd, cron or shell profile',
     looksFor:
-      '/etc/systemd/system, .config/systemd/user, systemctl enable, crontab, .config/autostart or .bashrc.',
+      '/etc/systemd/system, .config/systemd/user, systemctl enable, crontab, .config/autostart, /etc/profile.d, or the start file of a shell such as .bashrc.',
     why: 'An entry there starts a program with the system or at each sign-in, also after the mod or plugin was removed.',
     legitimateUses:
       'Server tools that set themselves up as a service. A mod or plugin has no reason to.',
@@ -352,7 +398,7 @@ export const dataIndicators = [
     id: 'PERSIST-005',
     severity: 'high',
     title: 'Names the part of the Discord app that starts with it',
-    looksFor: 'The text discord_desktop_core, also when hidden.',
+    looksFor: 'The texts discord_desktop_core and webpackChunkdiscord_app, also when hidden.',
     why: 'Code that is put there runs each time Discord starts, sees your password when you change it, and stays after the mod was removed.',
     legitimateUses: `${none} Tools that change the look of Discord do this, but they are no mods.`,
     evidence: ['text'],
@@ -361,6 +407,7 @@ export const dataIndicators = [
         title: 'Trend Micro: info stealer that changes the Discord app (2023)',
         url: 'https://www.trendmicro.com/en_gb/research/23/e/info-stealer-abusing-codespaces-puts-discord-users-at-risk.html',
       },
+      microStealer,
       attack('T1554', 'Compromise Host Software Binary'),
     ],
   },
@@ -386,13 +433,13 @@ export const dataIndicators = [
     id: 'PERSIST-007',
     added: '2026-12-24',
     severity: 'high',
-    title: 'Creates a Windows account or opens remote desktop',
+    title: 'Creates an account or opens remote desktop',
     looksFor:
-      'The command net user with /add, net localgroup administrators with /add, or the setting that allows remote desktop.',
+      'The command net user with /add, net localgroup administrators with /add, the setting that allows remote desktop, or RDP Wrapper. On Linux useradd, usermod for the group sudo and /etc/sudoers.',
     why: 'It is a way back into the computer after the mod is gone.',
     legitimateUses: 'Setup tools for servers.',
     evidence: ['text'],
-    sources: [attack('T1136', 'Create Account')],
+    sources: [attack('T1136', 'Create Account'), strrat, solar],
   },
   {
     id: 'PERSIST-008',
@@ -415,6 +462,23 @@ export const dataIndicators = [
     legitimateUses: none,
     evidence: ['text'],
     sources: [mythStealer, attack('T1036.005', 'Masquerading: Match Legitimate Resource Name')],
+  },
+  {
+    id: 'PERSIST-010',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Starts with the system in a place that is easy to miss',
+    looksFor:
+      'The registry key Winlogon, event filters and consumers of WMI, /etc/ld.so.preload or /etc/rc.local.',
+    why: 'It runs with the system, and the usual lists of autostart programs do not show it.',
+    legitimateUses: none,
+    evidence: ['text'],
+    sources: [
+      attack('T1547.004', 'Winlogon Helper DLL'),
+      attack('T1546.003', 'WMI Event Subscription'),
+      attack('T1574.006', 'Dynamic Linker Hijacking'),
+      attack('T1037.004', 'RC Scripts'),
+    ],
   },
   {
     id: 'DEF-001',
@@ -445,6 +509,7 @@ export const dataIndicators = [
     sources: [
       stargazers,
       fractureiser,
+      microStealer,
       attack('T1497.001', 'Virtualization/Sandbox Evasion: System Checks'),
     ],
   },
@@ -505,5 +570,28 @@ export const dataIndicators = [
     legitimateUses: 'Tools for server administrators.',
     evidence: ['text'],
     sources: [attack('T1070.001', 'Clear Windows Event Logs')],
+  },
+  {
+    id: 'DEF-009',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Keeps the tools of Windows from starting',
+    looksFor:
+      'The registry keys Image File Execution Options, DisableTaskMgr, DisableRegistryTools, DisableCMD and DisableShutdown, or taskkill for such tools.',
+    why: 'You cannot end the program or see what it does. Adwind and Sayler did this.',
+    legitimateUses: none,
+    evidence: ['text'],
+    sources: [adwind, sayler, attack('T1546.012', 'Image File Execution Options')],
+  },
+  {
+    id: 'DEF-010',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Asks which protection programs are installed',
+    looksFor: 'SecurityCenter2, AntiVirusProduct, FirewallProduct or AntiSpywareProduct.',
+    why: 'It shows what has to be avoided or switched off.',
+    legitimateUses: 'Hardly any.',
+    evidence: ['text'],
+    sources: [adwind, attack('T1518.001', 'Security Software Discovery')],
   },
 ] as const satisfies readonly Indicator[];

@@ -171,6 +171,7 @@ export function matchCodeText(path: string, text: Text, usesNetwork = false): Ma
   const isClass = isHidden(text) && hiddenClassName.test(value);
   if (isProgram) add('program-name');
   if (/\.jar$/i.test(value)) add('jar-name');
+  if (/(?:^|[\\/])javaw?(?:\.exe)?$/i.test(value)) add('java-program');
   if (isAddress) add('web-address', 'info');
   if (givesAway.test(value)) add('gives-away');
   if (launcherFolder.test(value)) add('launcher-folder');

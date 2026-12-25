@@ -14,6 +14,8 @@ export type StepKey =
   | 'autostart'
   | 'launcher'
   | 'accounts'
+  | 'tools'
+  | 'backup'
   | 'defender'
   | 'jars'
   | 'scan';
@@ -32,7 +34,7 @@ const first =
 const steps: readonly Step[] = [
   {
     key: 'microsoft',
-    rules: ['CRED-001', 'CRED-002', 'CRED-008'],
+    rules: ['CRED-001', 'CRED-002', 'CRED-008', 'CRED-013'],
     text: 'Microsoft account: change the password and use “Sign out everywhere”. Minecraft signs in with it, and a stolen token stays valid until then.',
   },
   {
@@ -42,7 +44,7 @@ const steps: readonly Step[] = [
   },
   {
     key: 'browser',
-    rules: ['CRED-004', 'CRED-009'],
+    rules: ['CRED-004', 'CRED-009', 'CRED-013', 'CRED-014'],
     text: 'Passwords saved in the browser: change each of them, starting with your email. Sign out of all sessions where a site offers it, because copied cookies work without the password.',
   },
   {
@@ -52,7 +54,7 @@ const steps: readonly Step[] = [
   },
   {
     key: 'wallets',
-    rules: ['CRED-005'],
+    rules: ['CRED-005', 'CRED-014'],
     text: 'Crypto wallets: make a new wallet with a new recovery phrase on another device and move your funds there. A new password is not enough.',
   },
   {
@@ -69,8 +71,15 @@ const steps: readonly Step[] = [
   { key: 'vpn', rules: ['CRED-012'], text: 'VPN: change the password of the VPN account.' },
   {
     key: 'autostart',
-    rules: ['PERSIST-001', 'PERSIST-002', 'PERSIST-003', 'PERSIST-004', 'PERSIST-005'],
-    text: 'Programs that start by themselves: check the autostart and the scheduled tasks for entries you do not know. For Discord, uninstall it and install it again.',
+    rules: [
+      'PERSIST-001',
+      'PERSIST-002',
+      'PERSIST-003',
+      'PERSIST-004',
+      'PERSIST-005',
+      'PERSIST-010',
+    ],
+    text: 'Programs that start by themselves: check the autostart, the services and the scheduled tasks for entries you do not know. For Discord, uninstall it and install it again.',
   },
   {
     key: 'launcher',
@@ -80,7 +89,17 @@ const steps: readonly Step[] = [
   {
     key: 'accounts',
     rules: ['PERSIST-007'],
-    text: 'Windows: look for accounts you did not make, and switch off Remote Desktop.',
+    text: 'Windows: look for accounts you did not make, and switch off Remote Desktop. On a Linux server, check the group sudo too.',
+  },
+  {
+    key: 'tools',
+    rules: ['DEF-009'],
+    text: 'Blocked tools: if the task manager or the registry editor does not start, the block is still there. Let somebody who knows Windows remove it, or install the system again.',
+  },
+  {
+    key: 'backup',
+    rules: ['EXEC-010'],
+    text: 'Files: if some are missing, stop using this disk and restore them from a backup on another device.',
   },
   {
     key: 'defender',
@@ -89,7 +108,7 @@ const steps: readonly Step[] = [
   },
   {
     key: 'jars',
-    rules: ['FILE-004', 'PERSIST-006', 'LOAD-008'],
+    rules: ['FILE-004', 'PERSIST-006', 'LOAD-008', 'OBF-007', 'OBF-008'],
     text: 'Other jars: code like this can change them. Delete your mods and plugins and download them again from the official pages.',
   },
 ];

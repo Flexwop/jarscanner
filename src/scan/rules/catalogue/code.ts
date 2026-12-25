@@ -11,6 +11,10 @@ import {
   zelix,
   mythStealer,
   jrat,
+  darkAtlas,
+  detraced,
+  dupeMod,
+  solar,
 } from './sources';
 
 export const codeIndicators = [
@@ -99,6 +103,49 @@ export const codeIndicators = [
     legitimateUses: 'Mods that hook into games or overlays through native code.',
     evidence: ['text'],
     sources: [silentnet, attack('T1055', 'Process Injection')],
+  },
+  {
+    id: 'EXEC-009',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Downloads or unpacks something with a tool of Windows',
+    looksFor:
+      'certutil with -urlcache, -verifyctl or -decode, and bitsadmin with /transfer, /addfile or /setnotifycmdline.',
+    why: 'They are part of Windows, so fewer programs look at what they fetch.',
+    legitimateUses: 'Install scripts of tools.',
+    evidence: ['text'],
+    sources: [
+      {
+        title: 'LOLBAS: Certutil',
+        url: 'https://lolbas-project.github.io/lolbas/Binaries/Certutil/',
+      },
+      attack('T1197', 'BITS Jobs'),
+    ],
+  },
+  {
+    id: 'EXEC-010',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Can delete a whole disk or bring the system down',
+    looksFor:
+      'Commands that delete all of C:, the home folder or /, or end a process that Windows needs.',
+    why: 'A program that controlled the computers of Minecraft players had commands for both.',
+    legitimateUses: 'None known in mods or plugins.',
+    evidence: ['text'],
+    sources: [detraced, attack('T1485', 'Data Destruction')],
+  },
+  {
+    id: 'EXEC-011',
+    added: '2026-12-25',
+    severity: 'low',
+    title: 'Starts its own file as a program',
+    looksFor:
+      'The place of its own .jar file, the name java or javaw, and starting a program, at most two calls apart.',
+    why: 'It goes on when the game is closed. SilentNet and WeedHack start like this.',
+    legitimateUses: 'Installers, updaters and server tools.',
+    evidence: ['call', 'text'],
+    combines: ['EXEC-001'],
+    sources: [dupeMod, silentnet],
   },
   {
     id: 'EXEC-003',
@@ -212,18 +259,32 @@ export const codeIndicators = [
     severity: 'medium',
     title: 'Can download a plugin and start it',
     looksFor:
-      'In a plugin, one method that leads in a few calls to a network connection, to writing a file and to loadPlugin of the server. High if it also leads to an address from NET-005, NET-006, NET-008, NET-009 or NET-013, to a hidden address or name, or if every certificate is accepted (NET-011).',
-    why: 'The new plugin can do anything on the server and was not part of what you scanned. Blurry, a plugin from 2023, installed its second part this way.',
+      'In a plugin, one method that leads in a few calls to a network connection, to writing a file and to loadPlugin of the server. High if it also leads to an address from NET-005, NET-006, NET-008, NET-009 or NET-013, to a hidden address or name, if every certificate is accepted (NET-011), or if it keeps the log of the server quiet.',
+    why: 'The new plugin can do anything on the server and was not part of what you scanned. Blurry in 2023 and Solar in 2026 installed their second part this way.',
     legitimateUses: 'Plugins that manage or update other plugins.',
     evidence: ['call', 'text'],
     combines: ['NET-001'],
     sources: [
       blurry,
+      solar,
       {
         title: 'Paper API: PluginManager',
         url: 'https://jd.papermc.io/paper/1.21.11/org/bukkit/plugin/PluginManager.html',
       },
     ],
+  },
+  {
+    id: 'LOAD-009',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Can download a script and run it inside Java',
+    looksFor:
+      'One method that leads in a few calls to a web address, a network connection and a script engine (javax.script, Groovy or Rhino). High with an address from NET-005, NET-006, NET-008, NET-009 or NET-013, a hidden one, or NET-011.',
+    why: 'Whoever controls the address can change the script at any time.',
+    legitimateUses: 'Plugins for scripts that offer to load them from a web address.',
+    evidence: ['call', 'text'],
+    combines: ['NET-001', 'NET-005', 'NET-006', 'NET-008', 'NET-009', 'NET-013'],
+    sources: [detraced, javadoc('java.scripting/javax/script/ScriptEngine')],
   },
   {
     id: 'DESER-001',
@@ -288,6 +349,17 @@ export const codeIndicators = [
       'The Java side of every native library: databases, voice chat, compression, access to the operating system. The first method of a mod or plugin has no reason to be native.',
     evidence: ['method'],
     sources: [weedhack, attack('T1027', 'Obfuscated Files or Information')],
+  },
+  {
+    id: 'NATIVE-007',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Java code was turned into native code',
+    looksFor: 'The loader class that the tool JNIC adds to a file.',
+    why: 'This scan cannot look into it. WeedHack hides its second part like this.',
+    legitimateUses: 'Paid plugins and mods whose author used JNIC against copying.',
+    evidence: ['file'],
+    sources: [darkAtlas, dupeMod],
   },
   {
     id: 'OBF-001',
@@ -362,6 +434,29 @@ export const codeIndicators = [
     legitimateUses: 'Generated code can have long names, rarely this long.',
     evidence: ['metadata'],
     sources: [jrat],
+  },
+  {
+    id: 'OBF-007',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Hides a method from tools that show code',
+    looksFor:
+      'A method marked as made by the compiler (bridge) that starts a program, connects, or loads classes, a plugin or a native library.',
+    why: 'Tools leave such methods out. Solar puts its loader into one in every plugin it changes.',
+    legitimateUses: 'Files whose author used an obfuscator that marks every method.',
+    evidence: ['call'],
+    sources: [solar],
+  },
+  {
+    id: 'OBF-008',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Has a method named like the ones fractureiser added',
+    looksFor: 'A method whose name is an underscore and 32 hexadecimal digits.',
+    why: 'fractureiser put one into the mods and plugins it changed.',
+    legitimateUses: 'Tools that make up names.',
+    evidence: ['method'],
+    sources: [fractureiser],
   },
   {
     id: 'SCAN-003',

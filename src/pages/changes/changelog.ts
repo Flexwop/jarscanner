@@ -10,6 +10,22 @@ export const changelog: readonly Change[] = [
     date: '2026-12-25',
     items: [
       {
+        text: 'The simplified Java shows if, loops, switch, try and joined conditions. A goto is only left where none of them fits.',
+      },
+      {
+        text: 'Compares the file, jars inside it and Windows programs in it with about 100 files that researchers named in their reports.',
+        link: { href: '/rules/#known-files', name: 'The files' },
+      },
+      {
+        text: 'New rules from published analyses of Solar, WeedHack, MicroStealer, STRRAT and other Java programs: methods hidden from tools, scripts run after a download, blocked tools of Windows, rarely checked autostart places, wiped disks, searches for passwords in file names, the microphone, code made native with JNIC and entries that unpack to a huge size.',
+      },
+      {
+        text: 'Existing rules know more: other wallet extensions, Outlook and Foxmail passwords, the Modrinth App, Mullvad, RDP Wrapper, new accounts on Linux, public blockchain nodes and more names of analysis tools.',
+      },
+      {
+        text: 'Mods and plugins can be scanned in GitHub Actions. The README of the project says how.',
+      },
+      {
         text: 'The short explanation and the advice next to a result can be shown in German.',
       },
       {
@@ -68,7 +84,7 @@ export const changelog: readonly Change[] = [
       },
       {
         text: 'The session token of the game is followed through the code. This finds mods that sign in to servers the ordinary way and also send the token elsewhere. An ordinary sign-in next to an update check is no longer a finding.',
-        link: { href: '/rules/#secrets', name: 'How a sign-in is followed' },
+        link: { href: '/how-it-works/#secrets', name: 'How a sign-in is followed' },
       },
       {
         text: 'The rules were tried on 8 public samples of real attacks. If a file does not say what starts it, code that nothing seems to lead to no longer counts less.',

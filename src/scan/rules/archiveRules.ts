@@ -48,6 +48,16 @@ export function matchProblem(kind: ProblemKind, path: string): Match | null {
   return match(rule.id, path, rule.found, minor[kind] ?? rule.severity);
 }
 
+// Texts of one letter get this small, hardly anything else does.
+const hugeBytes = 32 * 1024 * 1024;
+const hugeRatio = 200;
+
+export function matchHuge(path: string, size: number, packed: number): Match[] {
+  if (size < hugeBytes || size < packed * hugeRatio) return [];
+  const MiB = (bytes: number) => Math.round(bytes / 1024 / 1024);
+  return [match('ZIP-008', path, `${MiB(size)} MB packed into ${Math.ceil(packed / 1024)} kB`)];
+}
+
 /** hasList: the loader has a list for nested jars */
 // Windows can't create a folder with one of these names, so tools fail on it
 const reserved = /(?:^|\/)(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])\//i;

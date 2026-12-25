@@ -29,7 +29,7 @@ export const textRules: readonly TextRule[] = [
   {
     id: 'NET-005',
     pattern:
-      /\b(?:pastebin\.com\/raw|rentry\.(?:co|org)\/|hastebin\.com\/raw|paste\.ee\/[rd]\/|dpaste\.(?:com|org)\/)/i,
+      /\b(?:pastebin\.com\/raw|hst\.sh\/raw|rentry\.(?:co|org)\/|hastebin\.com\/raw|paste\.ee\/[rd]\/|dpaste\.(?:com|org)\/)/i,
   },
   { id: 'NET-005', pattern: /\bgist\.githubusercontent\.com\//i, severity: 'low' },
   { id: 'NET-005', pattern: /\braw\.githubusercontent\.com\//i, severity: 'info' },
@@ -37,6 +37,12 @@ export const textRules: readonly TextRule[] = [
   {
     id: 'NET-008',
     pattern: /\beth_(?:call|getStorageAt|getLogs|getTransaction(?:ByHash|Receipt))\b/,
+  },
+  // public nodes that SilentNet and WeedHack ask
+  {
+    id: 'NET-008',
+    pattern:
+      /\b(?:eth\.llamarpc\.com|(?:ethereum|polygon-bor)-rpc\.publicnode\.com|(?:eth|polygon)\.drpc\.org|1rpc\.io\/(?:eth|matic)|rpc\.eth\.gateway\.fm|eth\.rpc\.blxrbdn\.com|api\.zan\.top\/polygon-mainnet)\b/i,
   },
   // RFC 8484, and the JSON version of Google and Cloudflare
   {
@@ -127,6 +133,9 @@ export const textRules: readonly TextRule[] = [
   { id: 'CRED-005', pattern: path('(?:atomic|Exodus)', '(?:Local Storage|exodus)') },
   // MetaMask's id in the Chrome Web Store
   { id: 'CRED-005', pattern: /nkbihfbeogaeaoehlefnkodbefgpgknn/ },
+  // where Chromium keeps the data of all extensions, and Trust Wallet
+  { id: 'CRED-005', pattern: /\bLocal Extension Settings\b|egjidjbpglichdcondbcbdnbeeppgdph/ },
+  { id: 'CRED-005', pattern: /\bcom\.liberty\.jaxx\b/ },
   // Phantom, Coinbase, TronLink and Binance wallet in the Chrome Web Store
   {
     id: 'CRED-005',
@@ -172,9 +181,12 @@ export const textRules: readonly TextRule[] = [
   },
   { id: 'CRED-006', pattern: path('obs-studio', String.raw`[^\n]{0,80}?service\.json\b`) },
   { id: 'CRED-006', pattern: path('Thunderbird', 'Profiles') },
+  // Foxmail and Outlook
+  { id: 'CRED-006', pattern: /\bAccount\.rec0\b|^(?:IMAP|POP3|SMTP|HTTP) Password$/ },
   { id: 'EXEC-008', pattern: /\b(?:CreateRemoteThread|WriteProcessMemory)\b/, ...medium },
   { id: 'SPY-008', pattern: /\b(?:remcmdstub\.exe|PCICL32\.dll|client32\.ini|NSM\.lic)\b/i },
   { id: 'CRED-012', pattern: path('OpenVPN Connect', 'profiles') },
+  { id: 'CRED-012', pattern: /\bmullvad(?:\.exe)?["']?\s+account\s+get\b/i },
   {
     id: 'EXEC-007',
     pattern: /^(?:-noverify|-Xverify:none|-XX:-BytecodeVerification(?:Remote|Local))$/,
@@ -185,6 +197,11 @@ export const textRules: readonly TextRule[] = [
     id: 'PERSIST-007',
     pattern:
       /\bnet1?(?:\.exe)?\s+(?:user|localgroup)\s[^\n]{0,120}\s\/add\b|\bfDenyTSConnections\b/i,
+  },
+  { id: 'PERSIST-007', pattern: /\bRDPW(?:rap|Inst)\b/i },
+  {
+    id: 'PERSIST-007',
+    pattern: /\buseradd\s+-|\busermod\s+-aG\s+(?:sudo|wheel)\b|\/etc\/sudoers\b/,
   },
   { id: 'PERSIST-008', pattern: path('\\.ssh', 'authorized_keys\\b') },
   { id: 'EXEC-006', pattern: /\bshutdown(?:\.exe)?\s+(?:\/[srp]\b|-[hr]\s+(?:now\b|\+?\d))/i },
@@ -197,6 +214,12 @@ export const textRules: readonly TextRule[] = [
     id: 'DEF-002',
     pattern:
       /\b(?:Wireshark|HTTPDebugger(?:UI|Svc)|tcpview|VBox(?:Service|Tray)|vmtoolsd|vmu?srvc|prl_(?:cc|tools)|SharedIntApp)\.exe\b/i,
+  },
+  // the same without the ending, compared with a list of processes
+  {
+    id: 'DEF-002',
+    pattern:
+      /^(?:vmware(?:tray|user)|vgauthservice|vmacthlp|vmtoolsd|vmu?srvc|vbox(?:service|tray)|xenservice|prl_(?:cc|tools)|qemu-ga)(?:\.exe)?$/i,
   },
   // Windows Sandbox user
   { id: 'DEF-002', pattern: /\bWDAGUtilityAccount\b/i },
@@ -214,14 +237,24 @@ export const textRules: readonly TextRule[] = [
   { id: 'PERSIST-003', pattern: /\bExecStart\s*=\S/ },
   { id: 'PERSIST-003', pattern: /\bsystemctl\s+(?:--user\s+)?enable\b/ },
   { id: 'PERSIST-003', pattern: /\/etc\/cron(?:tab\b|\.\w)|\bcrontab\s+-|^crontab$/ },
-  { id: 'PERSIST-003', pattern: /\.config\/autostart\b|(?:^|\/)\.bashrc$/ },
+  {
+    id: 'PERSIST-003',
+    pattern:
+      /\.config\/autostart\b|(?:^|\/)\.(?:bashrc|bash_profile|zshrc|zprofile)$|\/etc\/profile\.d\b/,
+  },
+  // the places that PERSIST-001 to PERSIST-004 leave out
+  {
+    id: 'PERSIST-010',
+    pattern:
+      /\bCurrentVersion[\\/]+Winlogon\b|\b__EventFilter\b|\bCommandLineEventConsumer\b|\/etc\/ld\.so\.preload\b|\/etc\/rc\.local\b/i,
+  },
   // /System belongs to macOS and is read-only, libraries list the services there
   {
     id: 'PERSIST-004',
     pattern: /(?<!\/System\/)\bLibrary\/Launch(?:Agents|Daemons)\b|\blaunchctl\b/,
   },
   // runs its own code when Discord starts
-  { id: 'PERSIST-005', pattern: /\bdiscord_desktop_core\b/ },
+  { id: 'PERSIST-005', pattern: /\bdiscord_desktop_core\b|\bwebpackChunkdiscord_app\b/ },
   {
     id: 'DEF-001',
     pattern:
@@ -240,6 +273,23 @@ export const textRules: readonly TextRule[] = [
     id: 'MINE-001',
     pattern:
       /\bstratum\+(?:tcp|ssl|tls)\b|\bxmrig\b|\b(?:supportxmr|minexmr|moneroocean|nanopool|2miners|hashvault|unmineable)\.(?:com|org|stream|pro)\b/i,
+  },
+  {
+    id: 'DEF-009',
+    pattern:
+      /\bImage File Execution Options\b|\bDisable(?:TaskMgr|RegistryTools|CMD|Shutdown)\b|\btaskkill(?:\.exe)?\b[^\n]{0,100}\b(?:taskmgr|regedit|procexp(?:64)?|procmon|processhacker|MsMpEng)(?:\.exe)?\b/i,
+  },
+  { id: 'DEF-010', pattern: /\bSecurityCenter2?\b|\b(?:AntiVirus|Firewall|AntiSpyware)Product\b/i },
+  {
+    id: 'EXEC-009',
+    pattern:
+      /\bcertutil(?:\.exe)?["']?\s[^\n]{0,80}?-(?:urlcache|verifyctl|decode(?:hex)?)\b|\bbitsadmin(?:\.exe)?["']?\s[^\n]{0,80}?\/(?:transfer|addfile|setnotifycmdline)\b/i,
+  },
+  // the whole disk or home folder, not a folder of its own
+  {
+    id: 'EXEC-010',
+    pattern:
+      /\b(?:rd|rmdir|del|erase)\s(?:\/[a-z]\s+){1,5}["']?(?:c:|%systemdrive%|%userprofile%|%systemroot%)\\?(?:\*(?:\.\*)?)?["']?(?=$|\s*[&|"'])|\bformat\s+c:|\brm\s+-(?:rf|fr)\s+(?:--no-preserve-root\s+)?(?:\/|~|\$HOME)\/?\*?(?=$|\s*[;&|"'])|\btaskkill(?:\.exe)?\b[^\n]{0,60}\b(?:csrss|winlogon|svchost|lsass)\.exe\b/i,
   },
   // switches off script scanning, or removes what Defender knows
   {
@@ -278,6 +328,28 @@ export const textCombinations: readonly { id: RuleId; patterns: readonly RegExp[
     patterns: [
       /(?:^|[\\/])(?:instance\.cfg|launcher_profiles\.json|prismlauncher\.cfg|multimc\.cfg)$/i,
       /-javaagent:|\b(?:PreLaunchCommand|WrapperCommand|PostExitCommand)\b/,
+    ],
+  },
+  {
+    id: 'CRED-002',
+    patterns: [
+      /^(?:ModrinthApp|com\.modrinth\.theseus|Badlion Client)$/,
+      /^(?:app\.db|accounts\.json)$/,
+    ],
+  },
+  // MicroStealer: borrows the rights of the process that checks sign-ins
+  {
+    id: 'CRED-013',
+    patterns: [/^lsass(?:\.exe)?$/i, /^(?:RunAsPPL|SeDebugPrivilege|ImpersonateLoggedOnUser)$/],
+  },
+  // file names a stealer goes through
+  {
+    id: 'CRED-014',
+    patterns: [
+      /^(?:seed(?:[ _-]?phrase)?|mnemonic|private[ _-]?key|recovery[ _-]?phrase)$/i,
+      /^(?:2fa|(?:backup|recovery)(?:[ _-]?codes?)?)$/i,
+      /^passwords?$/i,
+      /^(?:wallets?|crypto|metamask)$/i,
     ],
   },
   { id: 'DEF-003', patterns: [/^attrib(?:\.exe)?$/i, /^\+h$/i] },

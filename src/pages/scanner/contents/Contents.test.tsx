@@ -176,6 +176,40 @@ describe('a call', () => {
   });
 });
 
+describe('the Java view', () => {
+  it('has brackets, says what it is, and marks the statement of the finding', async () => {
+    // while (arg1 != 0) Net.get("..."), with the condition behind the body
+    const loop = codeClass('com/example/Main', {
+      'static run(I)V': (code) =>
+        end(
+          code
+            .op(0xa7, 0, 9)
+            .text('https://pastebin.com/raw/abcd1234')
+            .callStatic('com/example/Net', 'get', '(Ljava/lang/String;)V')
+            .op(0x1a, 0x9a, 0xff, 0xf9),
+        ),
+    });
+    await show([{ name: 'com/example/Main.class', data: loop }]);
+    await userEvent.click(screen.getByRole('button', { name: 'Show code of place 1 of NET-005' }));
+    const main = await view();
+    await userEvent.click(
+      await within(main).findByRole('button', { name: 'Show as Java (simplified)' }),
+    );
+    const java = await within(main).findByRole('region', { name: 'Java-like view of the method' });
+    expect(java.textContent).toBe(
+      ['  while (arg1 != 0) {', '    Net.get("https://pastebin.com/raw/abcd1234");', '  }'].join(
+        '\n',
+      ) + '\n  return;\n',
+    );
+    const marked = [...java.querySelectorAll('span')].filter(({ className }) => className !== '');
+    expect(marked.map(({ textContent }) => textContent.trim())).toEqual([
+      'Net.get("https://pastebin.com/raw/abcd1234");',
+    ]);
+    expect(main.textContent).toContain('This is not the original source');
+    expect(main.textContent).not.toContain('goto');
+  });
+});
+
 describe('a text file', () => {
   const settings = `first <b>line</b>\r\n\turl = https://pastebin.com/raw/abcd1234\u202e\nlast`;
 

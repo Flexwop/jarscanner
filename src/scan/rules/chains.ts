@@ -40,7 +40,10 @@ const accounts = [
   'CRED-010',
   'CRED-012',
 ] as const;
-const autostart = ['PERSIST-001', 'PERSIST-002', 'PERSIST-003', 'PERSIST-004'] as const;
+const autostart = [
+  ...(['PERSIST-001', 'PERSIST-002', 'PERSIST-003', 'PERSIST-004'] as const),
+  'PERSIST-010',
+] as const;
 const addresses = ['NET-005', 'NET-006', 'NET-008', 'NET-009', 'NET-013'] as const;
 const loaders = ['LOAD-001', 'url-loader', 'LOAD-002'] as const;
 
@@ -120,7 +123,18 @@ const chains: readonly Chain[] = [
   {
     ...{ id: 'LOAD-008', severity: 'medium', maxCalls: 3, maxTotal: 7, scope: 'class' },
     parts: [['connects'], ['writes'], ['loads-plugin']],
+    // Solar keeps the server from logging that a plugin was added
+    highWith: [...addresses, 'hidden-name', 'NET-011', 'silences-log'],
+  },
+  {
+    ...{ id: 'LOAD-009', severity: 'medium', maxCalls: 3, maxTotal: 6, scope: 'class' },
+    parts: [['web-address', 'NET-012', ...addresses], ['connects'], ['runs-script']],
     highWith: [...addresses, 'hidden-name', 'NET-011'],
+  },
+  // SilentNet and WeedHack go on in a Java process of their own
+  {
+    ...{ id: 'EXEC-011', severity: 'low', maxCalls: 1, maxTotal: 2, scope: null },
+    parts: [['own-jar'], ['java-program'], ['EXEC-001']],
   },
   // fractureiser: copied addresses
   {

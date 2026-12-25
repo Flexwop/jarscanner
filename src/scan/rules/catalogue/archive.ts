@@ -1,5 +1,5 @@
 import type { Indicator } from '../indicator';
-import { attack, mythStealer } from './sources';
+import { attack, darkAtlas, mythStealer } from './sources';
 
 const zipFormat = {
   title: 'PKWARE: the ZIP format',
@@ -151,5 +151,16 @@ export const archiveIndicators = [
     legitimateUses: 'Builds in which only the changed classes were compiled again.',
     evidence: ['file'],
     sources: [zipFormat],
+  },
+  {
+    id: 'ZIP-008',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Has an entry that unpacks to a huge size',
+    looksFor: 'An entry of 32 MB or more that is packed to less than a 200th of that.',
+    why: 'It makes tools slow or crash before they get to the code. A file of WeedHack has 442 MB in 665 kB.',
+    legitimateUses: 'Mistakes.',
+    evidence: ['file'],
+    sources: [darkAtlas],
   },
 ] as const satisfies readonly Indicator[];

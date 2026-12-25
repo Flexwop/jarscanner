@@ -42,6 +42,44 @@ npm run scan -- --json --fail-on medium some.jar
 It ends with 0 if nothing at or above the level matched (High if you give none), 1 if something
 did and 2 if a file could not be checked. A 0 does not show that a file is fine.
 
+`npm run` starts in the folder of this repo. To use paths from where you are, run
+`node path/to/jarscanner/scripts/scan.mjs plugins` instead.
+
+## GitHub Actions
+
+The repo is also an action, for example to check the plugins of a server that are kept in a repo, or
+a mod after it was built:
+
+```yaml
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Flexwop/jarscanner@main
+        with:
+          path: |
+            plugins
+            build/libs
+          fail-on: high
+```
+
+| Input     |                                                                             |
+| --------- | --------------------------------------------------------------------------- |
+| `path`    | folder or `.jar`, one per line. Folders are searched with all their folders |
+| `fail-on` | `high` (default), `medium` or `never`                                       |
+
+The step fails like the command line does, also if a file could not be read or there is no jar. A
+step that passes does not show that a file is fine. `main` changes with every new rule. If you want
+to decide when that happens, use the full SHA of a commit instead.
+
+It runs on the runner, sends nothing anywhere and needs no secrets. Installing it takes packages from
+npm, fixed by `package-lock.json`.
+
+`.github/workflows/ci.yml` checks this repo itself on every push.
+
 ## Where things are
 
 - `src/scan/` is the scanner. It runs in the worker and doesn't use the DOM.

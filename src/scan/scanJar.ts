@@ -14,7 +14,7 @@ import { isPacked } from './extract/packed';
 import { SharedValues } from './extract/sharedValues';
 import { binaryName, decodeText, isText, pictureName, readableParts } from './extract/text';
 import type { Finding } from './findings';
-import { hashFile, type Hashes } from './hash/hashFile';
+import { digest, hashFile, type Hashes } from './hash/hashFile';
 import type { Limits } from './limits';
 import type { Progress, ScanResult } from './messages';
 import type { Descriptor, DescriptorFormat } from './metadata/descriptor';
@@ -110,7 +110,9 @@ class JarScan {
       return;
     }
     await this.#readArchive(file, null, 0);
+    this.#hashes = await hashFile(file, () => this.#onProgress(this.#progress));
     if (this.#entries > 0) {
+      if (this.#hashes) this.#rules.addHashes('', this.#hashes);
       await this.#readAgain();
       if (this.#complete) await this.#readSignature();
       for (const descriptor of this.#descriptors) this.#rules.addDescriptor(descriptor);
@@ -123,7 +125,6 @@ class JarScan {
       });
       if (this.#contents.isForComparison) this.#contents.places = this.#rules.places();
     }
-    this.#hashes = await hashFile(file, () => this.#onProgress(this.#progress));
   }
 
   #problem(kind: ProblemKind, path: string, detail?: string): void {
@@ -258,6 +259,7 @@ class JarScan {
     if (data.status === 'complete' && !data.whole && isCode) {
       data = await read(Infinity);
     }
+    this.#rules.addHuge(path, entry.size, entry.compressedSize);
     if (data.status === 'corrupt') {
       this.#problem('unreadable-entry', path, 'its compressed data is damaged');
       return range;
@@ -274,6 +276,10 @@ class JarScan {
     if (isPicture) this.#rules.addPicture(path, bytes);
     this.#rules.addSerialized(path, bytes);
     if (type === 'windows') this.#rules.addWindowsProgram(path, bytes);
+    if (data.whole && (type === 'zip' || type === 'windows')) {
+      const hashes = await digest(bytes);
+      if (hashes) this.#rules.addHashes(path, hashes);
+    }
     if (type === null && isPacked(entry.name, bytes)) this.#rules.addPacked(path);
     if (isList && bytes.length <= this.#limits.metadataBytes) {
       const source = new TextDecoder().decode(bytes);

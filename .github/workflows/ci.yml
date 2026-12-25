@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - run: npm run check-dist
+
+  # the action in action.yml, on jars made here
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p 'some mods' marked
+          echo 'only a text' > notes.txt
+          echo 'schtasks /create /tn a' > run.ps1
+          zip -q 'some mods/a.jar' notes.txt
+          zip -q marked/b.jar run.ps1
+      - uses: ./
+        with:
+          path: some mods
+      - id: marked
+        continue-on-error: true
+        uses: ./
+        with:
+          path: |
+            some mods
+            marked/b.jar
+      - name: The second one has to fail
+        env:
+          OUTCOME: ${{ steps.marked.outcome }}
+        run: test "$OUTCOME" = failure

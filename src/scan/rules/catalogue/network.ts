@@ -60,7 +60,7 @@ export const networkIndicators = [
     severity: 'medium',
     title: 'Reads from a paste site',
     looksFor:
-      'Addresses of raw pages on Pastebin, Rentry, Hastebin, Paste.ee or dpaste. GitHub Gist counts as Low, files in a GitHub repository (raw.githubusercontent.com) as Info.',
+      'Addresses of raw pages on Pastebin, Rentry, Hastebin, hst.sh, Paste.ee or dpaste. GitHub Gist counts as Low, files in a GitHub repository (raw.githubusercontent.com) as Info.',
     why: 'The text behind such an address can be changed at any time. Attacks keep the current address of their server or the next download there.',
     legitimateUses:
       'Update checks and lists of supporters on GitHub, and mods in which players load their own texts or models from a paste site.',
@@ -103,7 +103,7 @@ export const networkIndicators = [
     severity: 'medium',
     title: 'Reads from a blockchain',
     looksFor:
-      'eth_call, eth_getStorageAt, eth_getLogs, eth_getTransactionByHash or eth_getTransactionReceipt, the reading methods of the interface of Ethereum, Polygon and similar networks, also when they are hidden.',
+      'eth_call, eth_getStorageAt, eth_getLogs, eth_getTransactionByHash or eth_getTransactionReceipt, the reading methods of the interface of Ethereum, Polygon and similar networks, and the addresses of some public nodes, also when they are hidden.',
     why: 'Anyone can store a text in a contract and change it later, and nobody can take it down. SilentNet and WeedHack look up the current address of their server like this.',
     legitimateUses: 'Plugins that connect a server with a cryptocurrency or with tokens.',
     evidence: ['text'],
