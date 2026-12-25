@@ -10,6 +10,7 @@ import {
   microStealer,
   weedhackSample,
   mythStealer,
+  xarid,
 } from './sources';
 
 const none = 'No common use in a mod or plugin is known.';
@@ -69,7 +70,7 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names password or cookie files of web browsers',
     looksFor:
-      'Login Data, key3.db, key4.db, logins.json, cookies.sqlite, or the folder User Data together with a profile, Local State, Cookies or Web Data.',
+      'Login Data, key3.db, key4.db, logins.json, cookies.sqlite, database queries for saved passwords, cards or cookies, or the folder User Data together with a profile, Local State, Cookies or Web Data.',
     why: 'These files hold saved passwords and the cookies that keep you signed in on websites.',
     legitimateUses: `${none} Mods with a built-in browser keep their own files in the game folder.`,
     evidence: ['text'],
@@ -98,7 +99,7 @@ export const dataIndicators = [
     severity: 'high',
     title: 'Names account files of other programs',
     looksFor:
-      'The tdata folder of Telegram Desktop, loginusers.vdf of Steam, or recentservers.xml and sitemanager.xml of FileZilla. Also the sign-in cookie of Roblox.',
+      'The tdata folder of Telegram Desktop, loginusers.vdf of Steam, recentservers.xml and sitemanager.xml of FileZilla, the stream key of OBS or the profiles of Thunderbird. Also the sign-in cookie of Roblox.',
     why: 'They hold sign-ins or passwords of programs that have nothing to do with Minecraft.',
     legitimateUses: none,
     evidence: ['text'],
@@ -272,6 +273,17 @@ export const dataIndicators = [
       'Automation and accessibility mods, and mods that keep a player from being marked as away.',
     evidence: ['call'],
     sources: [weedhackSample],
+  },
+  {
+    id: 'SPY-008',
+    added: '2026-12-25',
+    severity: 'high',
+    title: 'Names the files of a remote control program',
+    looksFor: 'Files of NetSupport Manager: remcmdstub.exe, PCICL32.dll, client32.ini or NSM.lic.',
+    why: 'Attackers install this program to control a computer. A dropper for Windows did this from a jar.',
+    legitimateUses: none,
+    evidence: ['text'],
+    sources: [xarid, attack('T1219', 'Remote Access Tools')],
   },
   {
     id: 'MINE-001',

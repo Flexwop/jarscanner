@@ -1,5 +1,5 @@
 import type { Indicator } from '../indicator';
-import { attack, fractureiser, silentnet, stargazers, weedhack, javadoc } from './sources';
+import { attack, fractureiser, silentnet, stargazers, weedhack, javadoc, jrat } from './sources';
 
 const peFormat = {
   title: 'Microsoft: PE format',
@@ -127,6 +127,17 @@ export const fileIndicators = [
       attack('T1027.009', 'Embedded Payloads'),
       { title: 'W3C: PNG specification', url: 'https://www.w3.org/TR/png-3/' },
     ],
+  },
+  {
+    id: 'FILE-006',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Carries a private key',
+    looksFor: 'An entry that is a private key, written out as a Java object.',
+    why: 'Code with its own private key can unlock things that were encrypted for it. JRat hid its settings this way.',
+    legitimateUses: 'Hardly any. A mod does not need to ship a private key.',
+    evidence: ['file'],
+    sources: [jrat],
   },
   {
     id: 'FS-002',

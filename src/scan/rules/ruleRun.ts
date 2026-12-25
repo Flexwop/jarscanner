@@ -25,7 +25,7 @@ import { findChains, isUnreached } from './chains';
 import { matchClass, matchSharedFacts, matchText } from './classRules';
 import { matchEntrypoints } from './entrypointRules';
 import { matchPublishedClass } from './published';
-import { matchFile, matchPacked, matchWindowsProgram } from './fileRules';
+import { matchFile, matchStoredKey, matchPacked, matchWindowsProgram } from './fileRules';
 import { isPackFile, matchPack } from './packRules';
 import { matchServer } from './serverRules';
 import { matchSelfSpread } from './spreadRules';
@@ -99,6 +99,10 @@ export class RuleRun {
 
   addWindowsProgram(path: string, bytes: Uint8Array): void {
     this.#add(matchWindowsProgram(path, bytes));
+  }
+
+  addSerialized(path: string, bytes: Uint8Array): void {
+    this.#add(matchStoredKey(path, bytes));
   }
 
   addPicture(path: string, bytes: Uint8Array): void {

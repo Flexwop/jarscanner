@@ -13,6 +13,14 @@ export const mythStealer: Source = {
   title: 'devmihaylov: Myth Stealer in a counterfeit mod (2026)',
   url: 'https://medium.com/@devmihaylov/myth-stealer-reversing-a-counterfeit-minecraft-mod-that-drops-a-commodity-java-rat-61dca36f07fd',
 };
+export const jrat: Source = {
+  title: 'jarscanner: analysis of JRat',
+  url: 'https://jarscanner.github.io/jrat.html',
+};
+export const xarid: Source = {
+  title: 'jarscanner: analysis of Xarid-Stealer',
+  url: 'https://jarscanner.github.io/xarid.html',
+};
 export const weedhack: Source = {
   title: 'McAfee Labs: WeedHack campaign (2026)',
   url: 'https://www.mcafee.com/blogs/other-blogs/mcafee-labs/weedhack-minecraft-malware-as-a-service-campaign-research/',

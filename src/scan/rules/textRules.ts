@@ -164,6 +164,16 @@ export const textRules: readonly TextRule[] = [
     id: 'CRED-012',
     pattern: path('(?:NordVPN|ProtonVPN)', String.raw`[^\n]{0,80}?user\.config\b`),
   },
+  // asking a browser database for what it has saved
+  {
+    id: 'CRED-004',
+    pattern:
+      /\b(?:password_value|card_number_encrypted|encrypted_value)\b[^\n]{0,120}?\bFROM\b|\bFROM\s+(?:moz_cookies|moz_logins|local_stored_cvc)\b/i,
+  },
+  { id: 'CRED-006', pattern: path('obs-studio', String.raw`[^\n]{0,80}?service\.json\b`) },
+  { id: 'CRED-006', pattern: path('Thunderbird', 'Profiles') },
+  { id: 'EXEC-008', pattern: /\b(?:CreateRemoteThread|WriteProcessMemory)\b/, ...medium },
+  { id: 'SPY-008', pattern: /\b(?:remcmdstub\.exe|PCICL32\.dll|client32\.ini|NSM\.lic)\b/i },
   { id: 'CRED-012', pattern: path('OpenVPN Connect', 'profiles') },
   {
     id: 'EXEC-007',

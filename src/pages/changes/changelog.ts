@@ -10,6 +10,9 @@ export const changelog: readonly Change[] = [
     date: '2026-12-25',
     items: [
       {
+        text: 'New rules from published analyses of JRat, Silentnet and Xarid: private keys in the file, extremely long class names, code put into other programs and files of a remote control program. Queries on browser databases are recognised too.',
+      },
+      {
         text: 'The Contents tab lists the web addresses in the code and in text files, hidden ones first.',
       },
       {

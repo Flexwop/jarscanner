@@ -272,6 +272,7 @@ class JarScan {
     const { bytes } = data;
     this.#rules.addFile(path, type);
     if (isPicture) this.#rules.addPicture(path, bytes);
+    this.#rules.addSerialized(path, bytes);
     if (type === 'windows') this.#rules.addWindowsProgram(path, bytes);
     if (type === null && isPacked(entry.name, bytes)) this.#rules.addPacked(path);
     if (isList && bytes.length <= this.#limits.metadataBytes) {

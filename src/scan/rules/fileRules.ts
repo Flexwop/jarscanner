@@ -62,6 +62,20 @@ export function matchWindowsProgram(path: string, bytes: Uint8Array): Match[] {
     }));
 }
 
+// https://docs.oracle.com/en/java/javase/25/docs/specs/serialization/protocol.html
+export function matchStoredKey(path: string, bytes: Uint8Array): Match[] {
+  if (bytes[0] !== 0xac || bytes[1] !== 0xed) return [];
+  const content = new TextDecoder('latin1').decode(bytes);
+  if (!content.includes('java.security.KeyRep') || !content.includes('PRIVATE')) return [];
+  const found = 'a private key, stored as a Java object';
+  return [
+    {
+      ...{ id: 'FILE-006', severity: baseSeverity('FILE-006') },
+      evidence: { path, kind: 'file', found, method: null, offset: null, hiding: null },
+    },
+  ];
+}
+
 export function matchFile(path: string, type: FileType | null): Match[] {
   const matches: Match[] = [];
   const add = (id: RuleId, found: string, severity: Severity = baseSeverity(id)) =>

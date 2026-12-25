@@ -10,6 +10,7 @@ import {
   weedhack,
   zelix,
   mythStealer,
+  jrat,
 } from './sources';
 
 export const codeIndicators = [
@@ -87,6 +88,17 @@ export const codeIndicators = [
     legitimateUses: 'Old start scripts that wanted a faster start.',
     evidence: ['text'],
     sources: [mythStealer],
+  },
+  {
+    id: 'EXEC-008',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Names the Windows functions that put code into another program',
+    looksFor: 'CreateRemoteThread or WriteProcessMemory in a text.',
+    why: 'With them code runs inside another program, for example inside your browser, and reads what it keeps.',
+    legitimateUses: 'Mods that hook into games or overlays through native code.',
+    evidence: ['text'],
+    sources: [silentnet, attack('T1055', 'Process Injection')],
   },
   {
     id: 'EXEC-003',
@@ -339,6 +351,17 @@ export const codeIndicators = [
       'Paid plugins, and mods that were made smaller with ProGuard or R8. Many closed mods do this.',
     evidence: ['metadata'],
     sources: [fractureiser, stargazers, attack('T1027', 'Obfuscated Files or Information')],
+  },
+  {
+    id: 'OBF-006',
+    added: '2026-12-25',
+    severity: 'medium',
+    title: 'Class names are extremely long',
+    looksFor: 'At least three classes with names of 100 characters or more.',
+    why: 'Nobody types such names. They make lists of files and tools hard to use.',
+    legitimateUses: 'Generated code can have long names, rarely this long.',
+    evidence: ['metadata'],
+    sources: [jrat],
   },
   {
     id: 'SCAN-003',

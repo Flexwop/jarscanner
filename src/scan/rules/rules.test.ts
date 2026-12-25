@@ -485,6 +485,29 @@ const cases: Record<RuleId, Case[]> = {
     ],
     ['a stored entry', null, { ...file('a.txt', 'a'), stored: true }],
   ],
+  'EXEC-008': [
+    ['the function', 'medium', entry(text('[DllImport] CreateRemoteThread'))],
+    ['another one', null, entry(text('CreateThread'))],
+  ],
+  'SPY-008': [
+    ['a file of it', 'high', entry(text('remcmdstub.exe'))],
+    ['another program', null, entry(text('client32.exe'))],
+  ],
+  'FILE-006': [
+    [
+      'a private key',
+      'medium',
+      file(
+        'sky.drive',
+        new Uint8Array([0xac, 0xed, 0, 5, ...ascii('java.security.KeyRep PRIVATE')]),
+      ),
+    ],
+    ['the words alone', null, file('a.txt', 'java.security.KeyRep PRIVATE')],
+  ],
+  'OBF-006': [
+    ['long names', 'medium', ...named(...['a', 'b', 'c'].map((c) => c.repeat(120)))],
+    ['ordinary names', null, ...named('AbstractFactory', 'Main', 'Config')],
+  ],
   'ZIP-007': [
     ['a folder called NUL', 'medium', file('complexer/NUL/A.class', 'a')],
     ['a class of that name', null, file('a/aux.class', 'a')],

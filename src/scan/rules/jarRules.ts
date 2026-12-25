@@ -20,6 +20,7 @@ export function matchJar(jar: WholeJar): Match[] {
     ...matchFileName(jar.fileName),
     ...matchMetadata(jar),
     ...matchClassNames(jar.ownClasses),
+    ...matchLongNames(jar.ownClasses),
     ...matchLookAlikes(jar.ownClasses),
   ];
 }
@@ -113,6 +114,19 @@ function matchClassNames(classes: readonly string[]): Match[] {
   if (odd.length < names.length * minShare) return [];
   const examples = [...new Set(odd)].slice(0, 5).join(', ');
   return [match('OBF-005', `${odd.length} of ${names.length} classes, e.g. ${examples}`)];
+}
+
+const longName = 100;
+const minLong = 3;
+
+// OBF-006. Generated classes are long too, but not this long.
+function matchLongNames(classes: readonly string[]): Match[] {
+  const long = classes.map(simpleName).filter((name) => name.length >= longName);
+  if (long.length < minLong) return [];
+  const example = `${long[0]?.slice(0, 60)}...`;
+  return [
+    match('OBF-006', `${long.length} names of ${longName} or more characters, e.g. ${example}`),
+  ];
 }
 
 // `com/example/A$B` -> `B`
