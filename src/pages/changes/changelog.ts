@@ -10,6 +10,21 @@ export const changelog: readonly Change[] = [
     date: '2026-12-25',
     items: [
       {
+        text: 'The short explanation and the advice next to a result can be shown in German.',
+      },
+      {
+        text: 'A method can be shown as simplified Java next to the bytecode, in the Contents tab and from a finding.',
+      },
+      {
+        text: 'If a High or Medium finding matched, there are steps for the case that you already ran the file, chosen by what was found.',
+      },
+      {
+        text: 'The scanner can be installed like an app and works without a connection.',
+      },
+      {
+        text: 'The same rules run from the command line, for example over the plugin folder of a server. The README of the project says how.',
+      },
+      {
         text: 'New rules from published analyses of JRat, Silentnet and Xarid: private keys in the file, extremely long class names, code put into other programs and files of a remote control program. Queries on browser databases are recognised too.',
       },
       {

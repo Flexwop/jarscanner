@@ -38,3 +38,8 @@ if (renderFresh) {
 } else {
   hydrateRoot(root, app);
 }
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  // without it the site works too, only not offline
+  navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+}

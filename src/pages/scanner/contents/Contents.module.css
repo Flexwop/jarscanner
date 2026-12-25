@@ -209,3 +209,16 @@
     min-width: 9rem;
   }
 }
+
+.java {
+  margin: 0;
+  font: inherit;
+  font-family: var(--mono, monospace);
+}
+
+.java .marked {
+  display: inline-block;
+  min-width: 100%;
+  background: var(--bg);
+  border-block: var(--border-width) solid var(--accent);
+}

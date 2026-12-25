@@ -4,6 +4,7 @@ import { displayText } from '../displayText';
 import { methodName } from '../methodName';
 import { formatNumber } from '../numbers';
 import type { Contents } from './contentsClient';
+import { JavaCode } from './JavaCode';
 import { Pager } from './Pager';
 import { ScrollBox, scrollInBox } from './ScrollBox';
 import { methodSignature } from './signature';
@@ -37,6 +38,7 @@ export function MethodCode(props: MethodCodeProps) {
   const { contents, item, method, mark, onFollow, onBack } = props;
   const { entry, name: className } = item;
   const [from, setFrom] = useState<number | null>(null);
+  const [isJava, setJava] = useState(false);
   const start = from !== null ? { from } : mark ? { offset: mark.offset } : { from: 0 };
   const page = useReply(contents, { type: 'code', entry, method, ...start });
   const name = useRef<HTMLParagraphElement>(null);
@@ -60,10 +62,17 @@ export function MethodCode(props: MethodCodeProps) {
       <p>
         <button type="button" className={styles.textButton} onClick={onBack}>
           All methods and fields of this class
-        </button>
+        </button>{' '}
+        {page.total > 0 && (
+          <button type="button" className={styles.textButton} onClick={() => setJava(!isJava)}>
+            {isJava ? 'Show the bytecode' : 'Show as Java (simplified)'}
+          </button>
+        )}
       </p>
       {page.total === 0 ? (
         <p>This method has no instructions in the class file.</p>
+      ) : isJava ? (
+        <JavaCode {...{ contents, entry, method }} mark={mark?.offset ?? null} />
       ) : (
         <>
           <Pager page={page} what={instructions} onPage={setFrom} />

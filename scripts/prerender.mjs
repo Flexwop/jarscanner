@@ -1,6 +1,7 @@
 // Runs after the client and SSR builds. Writes the HTML files, sitemap.xml and robots.txt.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -184,8 +185,30 @@ await writeFile(
 await rm(distServer, { recursive: true, force: true });
 await rm(`${dist}/.vite`, { recursive: true, force: true });
 
+await writeServiceWorker();
+
 if (errors.length > 0) {
   console.error(`prerender failed:\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
 console.log(`prerendered ${routes.length} pages, sitemap.xml, robots.txt`);
+
+// Lists every file of the site, so that it also works offline.
+async function writeServiceWorker() {
+  const entries = await readdir(dist, { recursive: true, withFileTypes: true });
+  const paths = entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => `/${relative(dist, join(entry.parentPath, entry.name)).replaceAll('\\', '/')}`)
+    .filter((path) => !/^\/(?:404\.html|sitemap\.xml|robots\.txt|\.well-known\/)/.test(path))
+    .sort();
+  const hash = createHash('sha256');
+  for (const path of paths) hash.update(path).update(await readFile(`${dist}${path}`));
+  const files = paths.map((path) => path.replace(/index\.html$/, ''));
+  const source = await readFile(`${root}scripts/service-worker.template`, 'utf8');
+  await writeFile(
+    `${dist}/sw.js`,
+    source
+      .replace('__CACHE__', `site-${hash.digest('hex').slice(0, 16)}`)
+      .replace('__FILES__', () => JSON.stringify(files)),
+  );
+}

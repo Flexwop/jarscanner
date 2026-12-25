@@ -30,6 +30,18 @@ npm run dev
 | `npm run lint`         |                                                    |
 | `npm run format:check` | `npm run format` fixes it                          |
 
+## Command line
+
+The same rules without the page, for example to check the plugin folder of a server:
+
+```
+npm run scan -- path/to/plugins
+npm run scan -- --json --fail-on medium some.jar
+```
+
+It ends with 0 if nothing at or above the level matched (High if you give none), 1 if something
+did and 2 if a file could not be checked. A 0 does not show that a file is fine.
+
 ## Where things are
 
 - `src/scan/` is the scanner. It runs in the worker and doesn't use the DOM.

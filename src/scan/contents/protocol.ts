@@ -14,6 +14,7 @@ export type ContentsRequest =
   | { type: 'text'; entry: number }
   | { type: 'text'; path: string }
   | { type: 'members'; entry: number; members: 'fields' | 'methods'; from: number }
+  | { type: 'java'; entry: number; method: number }
   // starting at `from`, or the page that contains `offset`
   | { type: 'code'; entry: number; method: number; from: number }
   | { type: 'code'; entry: number; method: number; offset: number };
@@ -98,7 +99,21 @@ export interface CodePage extends Page<CodeLine> {
   moreHandlers: number;
 }
 
+export interface JavaLine {
+  // of the instruction that ends the statement
+  offset: number;
+  text: string;
+}
+
+export interface JavaPage {
+  lines: JavaLine[];
+  // false if some part could not be followed
+  complete: boolean;
+  isCut: boolean;
+}
+
 export interface Replies {
+  java: JavaPage;
   entries: Page<EntryItem>;
   texts: Page<TextItem> & { incomplete: boolean };
   addresses: Replies['texts'];
@@ -174,6 +189,10 @@ const shapes: Record<RequestType, (value: unknown) => boolean> = {
     ...{ handlers: listOf(isText), moreHandlers: isNumber },
   }),
   text: shaped({ path: isText, text: isText, total: isNumber }),
+  java: shaped({
+    lines: listOf(shaped({ offset: isNumber, text: isText })),
+    ...{ complete: isFlag, isCut: isFlag },
+  }),
 };
 
 /** see isWorkerMessage in messages.ts */

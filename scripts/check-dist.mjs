@@ -48,6 +48,8 @@ const required = [
   'virustotal-key/index.html',
   'privacy/index.html',
   '404.html',
+  'sw.js',
+  'site.webmanifest',
   'sitemap.xml',
   'robots.txt',
   '.well-known/security.txt',
@@ -185,6 +187,7 @@ for (const path of pagePaths.filter((p) => p !== '/')) {
 const onDemand = files
   .filter((file) => file.endsWith('.js'))
   .map((file) => `/${relative(dist, file)}`)
+  .filter((src) => src !== '/sw.js')
   .filter((src) => !pageLoaded.has(src));
 const homeCode = homeScripts.map((src) => read(join(dist, src))).join('\n');
 const worker = onDemand.find((src) => src.startsWith('/assets/scan.worker-'));
@@ -198,7 +201,11 @@ const pageCode = [...pageLoaded].map((src) => read(join(dist, src))).join('\n');
 const lazySizes = [];
 for (const src of onDemand.filter((src) => src !== worker)) {
   const name = src.replace('/assets/', '');
-  check(pageCode.includes(name), `no page loads ${src}`);
+  // a part of a view can be a chunk of its own, loaded by the chunk of the view
+  const others = onDemand.filter((other) => other !== src);
+  const isLoaded =
+    pageCode.includes(name) || others.some((other) => read(join(dist, other)).includes(name));
+  check(isLoaded, `no page loads ${src}`);
   const kB = gzipSync(readFileSync(join(dist, src))).length / 1024;
   lazySizes.push(`${name.split('-')[0]} ${kB.toFixed(1)} kB`);
   check(

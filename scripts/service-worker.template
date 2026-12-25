@@ -1,0 +1,37 @@
+// Keeps the site usable without a network. The build fills in the two constants.
+const cacheName = '__CACHE__';
+const files = __FILES__;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(cacheName)
+      .then((cache) => cache.addAll(files))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) =>
+        Promise.all(names.filter((name) => name !== cacheName).map((name) => caches.delete(name))),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+// Only the files of the site. Everything else, such as the lookups, goes to the network as before.
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const cached = () => caches.match(url.pathname, { cacheName });
+  if (request.mode === 'navigate') {
+    // the newest page if there is a network
+    event.respondWith(fetch(request).catch(async () => (await cached()) ?? Response.error()));
+  } else if (files.includes(url.pathname)) {
+    event.respondWith(cached().then((hit) => hit ?? fetch(request)));
+  }
+});

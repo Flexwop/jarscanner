@@ -21,6 +21,10 @@ export default function Privacy() {
         kept for 30 days, and for up to 13 months in an archive.
       </p>
       <p>This site has no analytics, sets no cookies and loads nothing from other sites.</p>
+      <p>
+        So that it also works offline, your browser keeps a copy of the files of this site. It has
+        nothing about you or the files you scan.
+      </p>
 
       <h2>Asking Modrinth</h2>
       <p>This happens only if you press “Ask Modrinth”. The choice is not remembered. Then</p>
