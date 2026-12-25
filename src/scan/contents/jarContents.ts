@@ -7,7 +7,6 @@ import type { Limits } from '../limits';
 import { JarIndex, type IndexedEntry } from './jarIndex';
 import { ClassNames } from './classNames';
 import { collectAddresses } from './addresses';
-import { javaView } from './javaView';
 import { calledMethods, describeInstruction } from './listing';
 import { classKind, fieldModifiers, methodModifiers } from './modifiers';
 import type {
@@ -83,7 +82,10 @@ export class JarContents {
         const classFile = await this.#read(request.entry);
         const member = classFile?.methods[request.method];
         const code = member && codeOf(member);
-        return classFile && member && code ? javaView(classFile, member, code) : null;
+        if (!classFile || !member || !code) return null;
+        // loaded when somebody asks for it, to keep the worker small
+        const { javaView } = await import('./javaView');
+        return javaView(classFile, member, code);
       }
       case 'code':
         return this.#listCode(

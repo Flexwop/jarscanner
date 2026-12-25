@@ -10,6 +10,8 @@ const initialJsBudget = 75 * 1024;
 // per page and per lazy chunk
 const lazyJsBudget = 30 * 1024;
 const workerJsBudget = 80 * 1024;
+// the list of all rules with their texts, it grows with every rule
+const rulesPageBudget = 45 * 1024;
 
 /** @type {string[]} */
 const failures = [];
@@ -177,9 +179,10 @@ for (const path of pagePaths.filter((p) => p !== '/')) {
   check(own.length > 0, `${path}: no chunk of its own; the page is not split out`);
   const bytes = own.reduce((sum, src) => sum + gzipSync(readFileSync(join(dist, src))).length, 0);
   pageSizes.push(`${path} ${(bytes / 1024).toFixed(1)} kB`);
+  const budget = path === '/rules/' ? rulesPageBudget : lazyJsBudget;
   check(
-    bytes <= lazyJsBudget,
-    `${path}: page JS is ${(bytes / 1024).toFixed(1)} kB gzip (budget ${lazyJsBudget / 1024} kB)`,
+    bytes <= budget,
+    `${path}: page JS is ${(bytes / 1024).toFixed(1)} kB gzip (budget ${budget / 1024} kB)`,
   );
 }
 

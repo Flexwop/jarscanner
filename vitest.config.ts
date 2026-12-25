@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { ruleList } from './scripts/rule-list';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), ruleList()],
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'netlify/*.test.ts'],

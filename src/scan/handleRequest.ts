@@ -1,5 +1,4 @@
-import { answerChanges } from './compare/answerChanges';
-import { compareJars, type Changes, type Scanned } from './compare/compareJars';
+import type { Changes, Scanned } from './compare/compareJars';
 import { isSameFile } from './compare/isSameFile';
 import type { AnyRequest, CompareRequest, CompareResult } from './compare/protocol';
 import { JarContents } from './contents/jarContents';
@@ -71,6 +70,8 @@ async function compare(
   if (isSame || !isRead) {
     return { results: [before.result, after.result], isSame, difference: null };
   }
+  // only comparisons need it
+  const { compareJars } = await import('./compare/compareJars');
   const { difference, changes } = await compareJars(before, after, defaultLimits, (progress) =>
     onProgress({ ...progress, step: 2 }),
   );
@@ -97,7 +98,8 @@ async function answerAny(question: AnyRequest, { contents, changes }: Kept, side
     case 'changed-classes':
     case 'changed-files':
     case 'new-texts':
-      return changes && answerChanges(question, changes);
+      if (!changes) return null;
+      return (await import('./compare/answerChanges')).answerChanges(question, changes);
     default:
       return (await contents[side]?.answer(question)) ?? null;
   }
