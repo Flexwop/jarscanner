@@ -2,6 +2,8 @@ import { severities, type Finding } from '../../scan/findings';
 import type { Contents } from './contents/contentsClient';
 import type { Entry } from './entries';
 import { FindingEntry } from './FindingEntry';
+import { ProofList } from './ProofList';
+import { proofsOf } from './proofs';
 import styles from './Result.module.css';
 
 interface FindingRowsProps {
@@ -24,7 +26,10 @@ export function FindingRows({ entries, ...rest }: FindingRowsProps) {
         <span>Places</span>
       </div>
       {sorted.map((entry) => (
-        <FindingEntry key={entry.main.id} entry={entry} {...rest} />
+        <div key={entry.main.id} className={styles.row}>
+          <FindingEntry entry={entry} {...rest} />
+          <ProofList proofs={proofsOf(entry)} of={entry.main.id} />
+        </div>
       ))}
     </div>
   );

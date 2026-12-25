@@ -10,7 +10,10 @@ export const changelog: readonly Change[] = [
     date: '2026-12-25',
     items: [
       {
-        text: 'The Contents tab lists the web addresses that the code names, hidden ones first.',
+        text: 'The Contents tab lists the web addresses in the code and in text files, hidden ones first.',
+      },
+      {
+        text: 'High and Medium findings show what was found right below them, without opening the row.',
       },
       {
         text: 'New rules for VPN sign-ins, Java started without its safety check, a fake Java among the files of Windows, and folders that Windows cannot create.',

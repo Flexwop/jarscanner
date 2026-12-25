@@ -258,8 +258,33 @@
   border-left: 6px solid var(--severity);
 }
 
-.finding + .finding {
+.row + .row {
   margin-top: var(--space-1);
+}
+
+.proofs {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-width: 0 var(--border-width) var(--border-width) 0;
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.proofs li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.proofs span {
+  color: var(--fg-muted);
+}
+
+.proofs code {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .finding[open] {

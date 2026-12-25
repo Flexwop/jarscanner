@@ -29,6 +29,8 @@ const linesBefore = 10;
 const maxListed = 20;
 const maxParents = 100;
 const maxTextShown = 100_000;
+const maxFileSize = 1_000_000;
+const maxFileBytes = 20_000_000;
 
 export class JarContents {
   readonly index: JarIndex;
@@ -99,10 +101,29 @@ export class JarContents {
     return pageOfTexts(this.texts.search(query, hidden), query, from, this.texts.incomplete);
   }
 
-  #searchAddresses(query: string, from: number): Replies['addresses'] {
-    this.#addresses ??= collectAddresses(this.texts.search('', false));
+  async #searchAddresses(query: string, from: number): Promise<Replies['addresses']> {
+    this.#addresses ??= collectAddresses([
+      ...this.texts.search('', false),
+      ...(await this.#textsOfFiles()),
+    ]);
     const found = this.#addresses.filter(({ value }) => value.toLowerCase().includes(query));
     return pageOfTexts(found, query, from, this.texts.incomplete);
+  }
+
+  // configs and other files that are not classes
+  async #textsOfFiles(): Promise<FoundText[]> {
+    const found: FoundText[] = [];
+    let left = maxFileBytes;
+    for (const entry of this.index.entries) {
+      if (!entry.isText || entry.entry.size > Math.min(left, maxFileSize)) continue;
+      const bytes = await this.index.read(entry);
+      if (!bytes) continue;
+      left -= bytes.length;
+      const value = isText(bytes) ? decodeText(bytes) : readableParts(bytes);
+      const place = { hiding: null, from: undefined, method: null, offset: null, count: 1 };
+      found.push({ value, entry, ...place });
+    }
+    return found;
   }
 
   async #read(number: number): Promise<ClassFile | null> {

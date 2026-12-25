@@ -6,6 +6,8 @@ import { CodeToggle } from './CodeToggle';
 import type { Contents } from './contentsClient';
 import { PagedList } from './PagedList';
 import { SearchField } from './SearchField';
+import { TextView } from './TextView';
+import { Toggle } from './Toggle';
 import { useReply } from './useReply';
 import styles from './Contents.module.css';
 
@@ -66,9 +68,25 @@ export function TextEntry({ contents, item, number }: TextEntryProps) {
       />
       {places > 1 && `, and ${count(places - 1, 'more place', 'more places')}`}
       <br />
-      <CodeToggle contents={contents} target={place} heading="h4">
-        Show code <span className="visually-hidden">of text {formatNumber(number)}</span>
-      </CodeToggle>
+      {place.method === null && !/\.class\/?$/.test(place.path) ? (
+        <Toggle
+          view={(onClose) => (
+            <TextView
+              contents={contents}
+              target={{ path: place.path }}
+              found={text}
+              heading="h4"
+              onClose={onClose}
+            />
+          )}
+        >
+          Show file <span className="visually-hidden">of text {formatNumber(number)}</span>
+        </Toggle>
+      ) : (
+        <CodeToggle contents={contents} target={place} heading="h4">
+          Show code <span className="visually-hidden">of text {formatNumber(number)}</span>
+        </CodeToggle>
+      )}
     </>
   );
 }

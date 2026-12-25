@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { addressKind } from './addressKind';
 import { collectAddresses } from './addresses';
 import type { FoundText } from './textIndex';
 
@@ -36,5 +37,14 @@ describe('the addresses of the code', () => {
       ['https://z.example', 'base64', 2],
       ['https://a.example', null, 1],
     ]);
+  });
+});
+
+describe('the label of an address', () => {
+  it('names the kinds that stealers use, and nothing else', () => {
+    expect(addressKind('https://discord.com/api/webhooks/1/abc')).toBe('Discord webhook');
+    expect(addressKind('203.0.113.7:8080')).toBe('IP address');
+    expect(addressKind('http://203.0.113.7/a')).toBe('IP address');
+    expect(addressKind('https://example.com/')).toBeNull();
   });
 });
