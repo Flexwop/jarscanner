@@ -15,6 +15,8 @@ import {
   detraced,
   dupeMod,
   solar,
+  sakuraCraft,
+  zeusStealer,
 } from './sources';
 
 export const codeIndicators = [
@@ -64,12 +66,13 @@ export const codeIndicators = [
     id: 'EXEC-005',
     added: '2026-12-24',
     severity: 'medium',
-    title: 'Closes your browser or Discord',
-    looksFor: 'A taskkill command for Chrome, Edge, Firefox, Brave, Opera or Discord.',
-    why: 'A running browser locks its files. Stealers close it first and then copy them.',
+    title: 'Closes your browser, Discord or your games',
+    looksFor:
+      'A taskkill command for Chrome, Edge, Firefox, Brave, Opera, Discord, Telegram, Steam, Epic Games, Riot, Battle.net, Exodus or the desktop (explorer.exe).',
+    why: 'A running program locks its files. Stealers close it first and then copy them. zEus closes the desktop to keep you out.',
     legitimateUses: 'Hardly any. A mod has no reason to close other programs.',
     evidence: ['text'],
-    sources: [attack('T1539', 'Steal Web Session Cookie')],
+    sources: [attack('T1539', 'Steal Web Session Cookie'), sakuraCraft, zeusStealer],
   },
   {
     id: 'EXEC-006',

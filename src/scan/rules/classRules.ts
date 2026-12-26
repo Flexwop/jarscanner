@@ -12,9 +12,11 @@ import { factOfCall } from './callRules';
 import type { RuleId } from './catalogue';
 import type { FactId, Match } from './match';
 import { findReport, publishedText } from './published';
+import { requiredWords } from './requiredWords';
 import { findAddressInUrl, isBareAddress } from './publicAddress';
 import { isRule, ruleSeverities } from './severities';
 import { textCombinations, textRules } from './textRules';
+import { findWindowsName, windowsNames, windowsPairs } from './windowsNames';
 
 // `.jar` is mostly a file filter, and `.exe` alone an ending for temp files
 const programName = /\.(?:exe|bat|cmd|ps1|vbs|scr|msi)$|[\w-]\.jar$/i;
@@ -41,10 +43,17 @@ const launcherFolder =
   /(?:^|[\\/])(?:PrismLauncher|PolyMC|MultiMC|ATLauncher|GDLauncher\w*|ModrinthApp|com\.modrinth\.theseus|\.lunarclient|\.feather|\.technic|\.minecraft)(?:$|[\\/])|curseforge[\\/]+minecraft[\\/]+Instances/i;
 
 // JNA wrappers etc. for Windows, keyboard or camera
-const wrapper = /(?:^|\/)(?:jna\/platform|jnativehook|lwjgl\/system|sarxos\/webcam|bytedeco)\//;
+const wrapper =
+  /(?:^|\/)(?:jna\/platform|jnativehook|lwjgl\/system|sarxos\/webcam|bytedeco|oshi)\//;
 // Netty has a decoder for Java objects that may be unused
 const netty = /(?:^|\/)io\/netty\//;
-const aboutDevices: readonly (FactId | null)[] = ['SPY-003', 'SPY-006', 'CRED-008'];
+// they look for the key of whoever uses them
+const cloudLibrary = /(?:^|\/)(?:google\/(?:auth|api)|amazonaws|software\/amazon|awssdk|azure)\//;
+const isCloudLibrary = (id: FactId, path: string) => id === 'CRED-022' && cloudLibrary.test(path);
+const aboutDevices: readonly (FactId | null)[] = [
+  ...(['SPY-003', 'SPY-006', 'CRED-008', 'DEF-017'] as const),
+  ...windowsNames.map(({ id }) => id),
+];
 
 // Bitcoin and Ethereum; the second line is how a regex for them starts
 const walletAddress = new RegExp(
@@ -78,6 +87,10 @@ export function matchClass(path: string, facts: ClassFacts): Match[] {
   const readsJar = new Set(facts.references.filter(isResource).map(({ method }) => method));
   for (const reference of facts.references) {
     usesNetwork ||= isNetwork(reference);
+    const windows = findWindowsName(reference.name);
+    if (windows && !wrapper.test(path)) {
+      add(windows.id, callEvidence(path, reference), windows.severity);
+    }
     const called = factOfCall(reference);
     const isOffer =
       (aboutDevices.includes(called) && wrapper.test(path)) ||
@@ -92,6 +105,7 @@ export function matchClass(path: string, facts: ClassFacts): Match[] {
     }
     if (fact === 'url-loader') add('LOAD-002', callEvidence(path, reference));
     if (fact === 'LOAD-002') add('defines', callEvidence(path, reference));
+    if (reference.name === 'ALLATORIxDEMO') add('OBF-009', callEvidence(path, reference));
     if (fact === 'reads-memory') inMemory.add(reference.method);
   }
   for (const text of facts.texts) matches.push(...matchCodeText(path, text, usesNetwork));
@@ -105,6 +119,7 @@ export function matchClass(path: string, facts: ClassFacts): Match[] {
       for (const text of found) add(id, textEvidence(path, text));
     }
   }
+  matches.push(...matchWindowsPairs(path, facts), ...matchHostsFile(path, facts));
   const signsIn = new Set(facts.references.filter(isSignIn).map(({ method }) => method));
   for (const { id, evidence } of [...matches]) {
     if (id === 'CRED-001' && !signsIn.has(evidence.method)) add('takes-token', evidence, 'info');
@@ -125,6 +140,35 @@ export function matchClass(path: string, facts: ClassFacts): Match[] {
   matches.push(...matchLookups(path, facts));
   for (const place of facts.stopped) add('SCAN-003', methodEvidence(path, place));
   return matches;
+}
+
+function matchWindowsPairs(path: string, { references, texts }: ClassFacts): Match[] {
+  if (wrapper.test(path)) return [];
+  return windowsPairs.flatMap(({ id, names }) => {
+    const found = names.map((name) => {
+      const call = references.find((reference) => name.test(reference.name));
+      if (call) return callEvidence(path, call);
+      const text = texts.find(({ value }) => name.test(value));
+      return text && textEvidence(path, text);
+    });
+    if (found.includes(undefined)) return [];
+    return found.flatMap((evidence) =>
+      evidence ? [{ id, severity: baseSeverity(id), evidence }] : [],
+    );
+  });
+}
+
+const hostsFile = /(?:^\/etc|\bdrivers[\\/]+etc)[\\/]+hosts$/i;
+
+// DEF-012. Libraries read this file to look up names, they never write there.
+function matchHostsFile(path: string, { references, texts }: ClassFacts): Match[] {
+  const file = texts.find(({ value }) => hostsFile.test(value));
+  const write = file && references.find((reference) => factOfCall(reference) === 'writes');
+  if (!write) return [];
+  return [textEvidence(path, file), callEvidence(path, write)].map((evidence) => ({
+    ...{ id: 'DEF-012', severity: baseSeverity('DEF-012') },
+    evidence,
+  }));
 }
 
 export function matchSharedFacts(path: string, facts: ClassFacts): Match[] {
@@ -188,16 +232,18 @@ export function matchCodeText(path: string, text: Text, usesNetwork = false): Ma
 
 export function matchText(path: string, text: Text): Match[] {
   const { value } = text;
-  if (!anyText.test(value)) return [];
+  const lower = value.toLowerCase();
+  if (!words.some((word) => lower.includes(word)) && !otherText.test(value)) return [];
   // one match per rule and text, the most serious
   const found = new Map<RuleId, { severity: Severity; at: number }>();
   const add = (id: RuleId, severity: Severity, at: number) => {
     const known = found.get(id);
     if (!known || isWorse(severity, known.severity)) found.set(id, { severity, at });
   };
-  for (const { id, pattern, severity } of textRules) {
+  for (const { id, pattern, severity, needs } of quickRules) {
+    if (needs && !needs.some((word) => lower.includes(word))) continue;
     const at = value.search(pattern);
-    if (at >= 0 && !(aboutDevices.includes(id) && wrapper.test(path)))
+    if (at >= 0 && !(aboutDevices.includes(id) && wrapper.test(path)) && !isCloudLibrary(id, path))
       add(id, severity ?? baseSeverity(id), at);
   }
   const report = findReport(value);
@@ -215,11 +261,17 @@ export function matchText(path: string, text: Text): Match[] {
   }));
 }
 
-// hardly any text matches, so test once for all
-const anyText = new RegExp(
-  [...textRules.map(({ pattern }) => pattern.source), publishedText.source, String.raw`://\d`].join(
-    '|',
-  ),
+const quickRules = textRules.map((rule) => ({ ...rule, needs: requiredWords(rule.pattern) }));
+// Hardly any text matches, so test once for all. A word that has another one in it adds nothing.
+const allWords = [...new Set(quickRules.flatMap(({ needs }) => needs ?? []))];
+const words = allWords.filter(
+  (word) => !allWords.some((other) => other !== word && word.includes(other)),
+);
+const otherText = new RegExp(
+  [
+    ...quickRules.flatMap(({ needs, pattern }) => (needs ? [] : pattern.source)),
+    ...[publishedText.source, String.raw`://\d`],
+  ].join('|'),
   'i',
 );
 

@@ -11,7 +11,7 @@ interface Published {
 }
 
 /**
- * Read on 22 and 25 Dec 2026, each found in the report itself. These get outdated, so no other rule
+ * Read from 22 to 26 Dec 2026, each found in the report itself. These get outdated, so no other rule
  * may depend on them.
  */
 export const published: readonly Published[] = [
@@ -34,6 +34,7 @@ export const published: readonly Published[] = [
       'whtempdomain[.]com',
       'JavaSecurityUpdater',
       'JMonitoringTask',
+      'fabric.api.json',
     ],
   },
   {
@@ -70,6 +71,29 @@ export const published: readonly Published[] = [
   { id: 'skyrage', texts: ['skyrage[.]de', 'kernel-certs-debug4917.log'] },
   { id: 'blurry', texts: ['fluyd[.]dev'] },
   { id: 'bombay', texts: ['tools[.]lumma[.]cy', 'irm[.]st'] },
+  {
+    id: 'fake-xeno',
+    texts: ['solthere[.]net', '/justacoolkat10', 'SquirrelInteractive.bin'],
+  },
+  { id: 'elria', texts: ['40.76.119[.]174'] },
+  { id: 'irahook', texts: ['el.turko[.]eth'], packages: ['izini_birakir_arkasinda_geceler/'] },
+  {
+    id: 'nerat',
+    texts: ['v.nginx[.]at', 'NeRATRespawn', 'javaupd.dat'],
+    packages: ['io/netty/util/hvnc/'],
+  },
+  { id: 'jbootstrap', texts: ['g-88741[.]com'], packages: ['dev/jbootstrap/payload/'] },
+  { id: 'quimarat', texts: ['QuimaRAT20', '45.63.24[.]218'] },
+  { id: 'crowcontrol', texts: ['manage.gleeze[.]com', 'CrowControlAgent'] },
+  { id: 'spark', texts: ['sugarsmp[.]com'], packages: ['org/spark/service/system/'] },
+  { id: 'strrat-texts', texts: ['jbfrost[.]live', 'wshsoft[.]company'], packages: ['strpayload/'] },
+  { id: 'sayler-texts', texts: ['browser_accs.txt'], packages: ['pl/sayler/'] },
+  { id: 'xarid-texts', texts: ['my-xarid[.]com'] },
+  {
+    id: 'thicc',
+    texts: ['com.thiccindustries'],
+    packages: ['org/bukkit/debugger/', 'com/thiccindustries/debugger/'],
+  },
   { id: 'discordsteal', texts: ['paste-pgpj[.]onrender[.]com'] },
 ];
 

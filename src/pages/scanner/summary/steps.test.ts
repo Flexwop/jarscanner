@@ -22,10 +22,15 @@ describe('the steps after running a file', () => {
     expect(stepsFor([])).toEqual([]);
   });
 
+  it('names each step once', () => {
+    const steps = stepsFor(['CRED-001', 'CRED-016', 'CRED-020'].map((id) => finding(id, 'high')));
+    expect(steps.map(({ key }) => key)).toEqual(['offline', 'microsoft', 'scan']);
+  });
+
   it('never sounds like a verdict', () => {
     const every = [
       ...['CRED-001', 'CRED-006', 'CRED-012', 'PERSIST-006', 'PERSIST-007', 'DEF-001'],
-      ...['DEF-009', 'EXEC-010'],
+      ...['DEF-009', 'EXEC-010', 'CRED-021', 'CRED-022', 'DEF-012', 'DEF-021'],
     ];
     const steps = stepsFor(every.map((id) => finding(id, 'high')));
     const text = steps.map((step) => step.text).join(' ');

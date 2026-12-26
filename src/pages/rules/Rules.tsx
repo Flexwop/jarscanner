@@ -85,7 +85,7 @@ export default function Rules() {
       </p>
       <h2 id="published">Published indicators</h2>
       <p>
-        The texts that IOC-001 looks for, read in the reports on 22 and 25 Dec 2026. They go out of
+        The texts that IOC-001 looks for, read in the reports from 22 to 26 Dec 2026. They go out of
         date as soon as somebody changes an address, so no other rule uses them. A match says that
         the file has this text in common with the files of the report. The dot in brackets keeps the
         addresses from being opened by mistake.

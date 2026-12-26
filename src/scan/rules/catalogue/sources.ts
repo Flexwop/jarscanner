@@ -97,6 +97,143 @@ export const sayler: Source = {
   url: 'https://cyble.com/blog/new-java-based-sayler-rat-targets-polish-speaking-users/',
 };
 
+/** read on 26 Dec 2026, like the two after it */
+export const irahook: Source = {
+  title: 'G DATA: IRAHook, a Java RAT in an Electron installer (2026)',
+  url: 'https://blog.gdatasoftware.com/2026/12/38519-irahook-electron-java-rat',
+};
+
+export const fakeXeno: Source = {
+  title: 'Bitdefender: fake Xeno cheats deliver a Java stealer (2026)',
+  url: 'https://www.bitdefender.com/en-us/blog/labs/fake-xeno-roblox-discord-executor',
+};
+
+export const elria: Source = {
+  title: 'samarpreet.dev: ElriaGame, a Java infostealer (2026)',
+  url: 'https://samarpreet.dev/writing/elriagame-exastealer/',
+};
+
+/** also read on 26 Dec 2026, down to the one for the browser setting */
+export const silentnetAnalysis: Source = {
+  title: 'jarscanner: analysis of SilentNet (2026)',
+  url: 'https://jarscanner.github.io/silentnet.html',
+};
+
+export const crowControl: Source = {
+  title: 'jarscanner: analysis of CrowControl',
+  url: 'https://jarscanner.github.io/crowcontrol.html',
+};
+
+export const quimaRat: Source = {
+  title: 'LevelBlue: analysis of QuimaRAT (2026)',
+  url: 'https://www.levelblue.com/hubfs/Web/Library/Documents_pdf/Threat_Spotlight_An_In_Depth_Analysis_of_QuimaRAT.pdf',
+};
+
+export const jbootstrap: Source = {
+  title: 'SonicWall: JBootstrap, a loader with a Java RAT (2026)',
+  url: 'https://www.sonicwall.com/blog/inside-jbootstrap-a-rust-based-loader-hiding-a-full-java-rat',
+};
+
+export const seroXen: Source = {
+  title: 'Trend Micro: how SeroXen is loaded (2023)',
+  url: 'https://www.trendmicro.com/en_us/research/23/f/seroxen-incorporates-latest-batcloak-engine-iteration.html',
+};
+
+export const nerat: Source = {
+  title: 'Rogue Authority: NeRAT spreads over remote desktop (2026)',
+  url: 'https://rogueauthority.org/java-rat-rdp-spread-nerat',
+};
+
+export const neratProfile: Source = {
+  title: 'Mallory: profile of NeRAT',
+  url: 'https://mallory.ai/malware/01a0586f-4498-724e-b717-106382cdf42f',
+};
+
+export const sparkStealer: Source = {
+  title: 'G DATA: Spark Stealer in the modpack SugarSMP (2026)',
+  url: 'https://blog.gdatasoftware.com/2026/03/38390-minecraft-mod-sugarsmp-malware',
+};
+
+export const zeusStealer: Source = {
+  title: 'Fortinet: zEus Stealer in a Minecraft source pack (2024)',
+  url: 'https://www.fortinet.com/blog/threat-research/zeus-stealer-distributed-via-crafted-minecraft-source-pack',
+};
+
+export const sakuraCraft: Source = {
+  title: 'Breakglass: SakuraCraft, a fake launcher (2026)',
+  url: 'https://intel.breakglass.tech/post/sakuracraft-infostealer-multi-stage-discord-token-browser-credential-stealer',
+};
+
+export const mops: Source = {
+  title: 'Socket: Mops Stealer (2026)',
+  url: 'https://socket.dev/blog/github-mops-stealer',
+};
+
+export const amatera: Source = {
+  title: 'eSentire: Amatera Stealer (2025)',
+  url: 'https://www.esentire.com/blog/evalusion-campaign-delivers-amatera-stealer-and-netsupport-rat',
+};
+
+export const exaforce: Source = {
+  title: 'Exaforce: a stealer for macOS (2026)',
+  url: 'https://www.exaforce.com/blogs/clickfix-attack',
+};
+
+export const dcRat: Source = {
+  title: 'Fortinet: DCRat (2025)',
+  url: 'https://www.fortinet.com/blog/threat-research/dcrat-impersonating-the-columbian-government',
+};
+
+export const spigotMalware: Source = {
+  title: 'lMartin3: code hidden in Spigot plugins',
+  url: 'https://blog.martinl.dev/posts/spigot-malware/',
+};
+
+export const spigotMalware2: Source = {
+  title: 'lMartin3: Spigot plugins, part 2',
+  url: 'https://blog.martinl.dev/posts/spigot-malware2/',
+};
+
+export const serverBotnet: Source = {
+  title: 'aravind-manoj: a botnet of Minecraft servers',
+  url: 'https://github.com/aravind-manoj/Minecraft-Server-Botnet',
+};
+
+export const triton: Source = {
+  title: 'Triton: players could use the console (CVE-2023-30859)',
+  url: 'https://github.com/tritonmc/Triton/security/advisories/GHSA-8vj5-jccf-q25r',
+};
+
+export const strratStudy: Source = {
+  title: 'SecurityScorecard: a case study of STRRAT',
+  url: 'https://securityscorecard.com/wp-content/uploads/2024/01/How-to-Analyze-Java-Malware-%E2%80%93-A-Case-Study-of-STRRAT.pdf',
+};
+
+export const javaWallet: Source = {
+  title: 'Malwarebytes: from a fake wallet to a Java RAT (2017)',
+  url: 'https://www.malwarebytes.com/blog/news/2017/01/from-a-fake-wallet-to-a-java-rat',
+};
+
+export const log4shell: Source = {
+  title: 'KosmX: how CVE-2021-44228 works in Minecraft',
+  url: 'https://github.com/KosmX/CVE-2021-44228-example',
+};
+
+export const mojangLog4j: Source = {
+  title: 'Mojang: security vulnerability in Java Edition (2021)',
+  url: 'https://www.minecraft.net/en-us/article/important-message--security-vulnerability-java-edition',
+};
+
+export const pacFile: Source = {
+  title: 'Zscaler: attacks that change the proxy or the hosts file (2010)',
+  url: 'https://www.zscaler.com/blogs/security-research/banking-malware-uses-pac-file',
+};
+
+export const forcelist: Source = {
+  title: 'Chrome Enterprise: ExtensionInstallForcelist',
+  url: 'https://chromeenterprise.google/policies/extension-install-forcelist/',
+};
+
 /** read on 22 Dec 2026 */
 export const zelix: Source = {
   title: 'Zelix KlassMaster: Reference Obfuscation Tutorial',

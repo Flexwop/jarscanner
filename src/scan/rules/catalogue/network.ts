@@ -1,5 +1,5 @@
 import type { Indicator } from '../indicator';
-import { attack, fractureiser, javadoc, silentnet, stargazers, weedhack } from './sources';
+import { attack, fractureiser, javadoc, silentnet, stargazers, weedhack, irahook } from './sources';
 
 export const networkIndicators = [
   {
@@ -91,7 +91,7 @@ export const networkIndicators = [
     severity: 'low',
     title: 'Asks a service for your public IP address',
     looksFor:
-      'Addresses of services that do nothing else: checkip.amazonaws.com, ip-api.com, ipify, ipinfo.io, icanhazip.com, ifconfig.me and similar ones.',
+      'Addresses of services that do nothing else: checkip.amazonaws.com, ip-api.com, ipify, ipinfo.io, ipapi.co, ipwho.is, icanhazip.com, ifconfig.me and similar ones.',
     why: 'Your address says roughly where you are. The attack described by Check Point sent it along with the stolen data.',
     legitimateUses:
       'Plugins that show the country of players or the address of the server, and licence checks of paid plugins.',
@@ -194,5 +194,16 @@ export const networkIndicators = [
     legitimateUses: 'Links to pictures or resource packs, and small websites hosted on pages.dev.',
     evidence: ['text'],
     sources: [weedhack, fractureiser],
+  },
+  {
+    id: 'NET-016',
+    added: '2026-12-26',
+    severity: 'medium',
+    title: 'Finds its server through an Ethereum name',
+    looksFor: 'The registry of the Ethereum Name Service, or its question for a text record.',
+    why: 'The address of the server can be changed there at any time and nobody can take it down. IRAHook looks its server up this way.',
+    legitimateUses: 'Programs that work with Ethereum names.',
+    evidence: ['text'],
+    sources: [irahook],
   },
 ] as const satisfies readonly Indicator[];

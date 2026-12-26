@@ -9,6 +9,8 @@ import type { FactId, Match } from './match';
 // https://jd.papermc.io/paper/
 const playerEvent =
   /^\(L(?:org\/bukkit\/event\/player\/(?:(?:Async)?PlayerChat|PlayerCommandPreprocess|Player(?:Join|Login|Quit|Move|Interact|DropItem|EditBook))Event|io\/papermc\/paper\/event\/player\/Async(?:Server)?ChatEvent);\)V$/;
+// PluginMessageListener
+const pluginMessage = '(Ljava/lang/String;Lorg/bukkit/entity/Player;[B)V';
 const chatEvent = /Chat(?:Event);\)V$/;
 const playerText = /(?:Chat|PlayerCommandPreprocess)Event;\)V$/;
 
@@ -19,7 +21,7 @@ interface Step {
   text: string | null;
 }
 
-/** BACK-001 and BACK-002 */
+/** BACK-001 to BACK-004 */
 export function matchServer(path: string, classFile: ClassFile, facts: ClassFacts): Match[] {
   // rules out nearly every class
   if (!facts.references.some(({ owner }) => owner.startsWith('org/bukkit/'))) return [];
@@ -41,9 +43,13 @@ export function matchServer(path: string, classFile: ClassFile, facts: ClassFact
     if (command && steps.some(({ call }) => call?.name === 'getConsoleSender')) {
       matches.push(at('console-command', command));
     }
-    if (!playerEvent.test(descriptor)) return matches;
     const first = steps[0];
-    if (!first) return matches;
+    if (first && name === 'onPluginMessageReceived' && descriptor === pluginMessage) {
+      const message = { ...at('plugin-message', first) };
+      message.evidence = { ...message.evidence, kind: 'method', found: '' };
+      matches.push(message);
+    }
+    if (!first || !playerEvent.test(descriptor)) return matches;
     const event = { ...at('player-event', first) };
     event.evidence = { ...event.evidence, kind: 'method', found: '' };
     matches.push(event);

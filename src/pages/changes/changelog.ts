@@ -7,6 +7,23 @@ export interface Change {
 /** newest first */
 export const changelog: readonly Change[] = [
   {
+    date: '2026-12-26',
+    items: [
+      {
+        text: "New rules from analyses of IRAHook, a fake Xeno cheat and Myth Stealer: the protection of Chrome's cookies, Microsoft sign-ins kept by Windows, rebuilt wallet apps, hidden desktops, switched autostart entries, Ethereum names and checks for a debugger.",
+      },
+      {
+        text: 'Many more rules from analyses of QuimaRAT, NeRAT, JBootstrap, CrowControl, Spark Stealer, SakuraCraft, zEus and others, and from the techniques that MITRE ATT&CK describes: password managers, two-factor codes, game launchers and messengers, keys for cloud and AI services, the keychain of macOS, rarely checked autostart places, the firewall of Linux servers, tunnels, chat bots, shells for someone else, encrypted code and files, and console commands that players or websites can send.',
+      },
+      {
+        text: 'Scans take about as long as before although there are many more rules, because the words of a rule are looked for before its pattern runs.',
+      },
+      {
+        text: 'More published indicators, and more services that tell a program your IP address.',
+      },
+    ],
+  },
+  {
     date: '2026-12-25',
     items: [
       {

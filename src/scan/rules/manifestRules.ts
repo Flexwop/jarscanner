@@ -11,6 +11,12 @@ const attributes: readonly { id: RuleId; names: readonly string[]; value?: RegEx
     // relative ones are normal, WorldEdit uses `../`
     value: /(?:^|\s)(?:[a-z][a-z+.-]{0,20}:|[\\/])/i,
   },
+  // NeRAT
+  {
+    id: 'MAN-004',
+    names: ['Implementation-Title', 'Implementation-Vendor'],
+    value: /^(?:Java\(TM\) Platform|Oracle Corporation|Microsoft Corporation)/i,
+  },
 ];
 
 export function matchManifest(path: string, manifest: ReadonlyMap<string, string>): Match[] {

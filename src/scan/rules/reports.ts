@@ -2,13 +2,24 @@ import type { Source } from './indicator';
 import {
   blurry,
   bombay,
+  crowControl,
   dupeMod,
+  elria,
+  fakeXeno,
   fractureiser,
+  irahook,
+  jbootstrap,
+  nerat,
+  quimaRat,
+  sayler,
   silentnet,
   solar,
+  sparkStealer,
   stargazers,
+  strrat,
   weedhack,
   weedhackSample,
+  xarid,
 } from './catalogue/sources';
 
 export interface Report {
@@ -22,6 +33,47 @@ export interface Report {
 
 /** where the texts and packages in published.ts are from */
 export const reports: readonly Report[] = [
+  { ...{ id: 'nerat', name: 'NeRAT', by: 'Rogue Authority', date: '2026' }, sources: [nerat] },
+  {
+    ...{ id: 'jbootstrap', name: 'JBootstrap', by: 'SonicWall', date: '2026' },
+    sources: [jbootstrap],
+  },
+  { ...{ id: 'quimarat', name: 'QuimaRAT', by: 'LevelBlue', date: '2026' }, sources: [quimaRat] },
+  {
+    ...{ id: 'crowcontrol', name: 'CrowControl', by: 'jarscanner', date: '2026' },
+    sources: [crowControl],
+  },
+  {
+    ...{ id: 'spark', name: 'Spark Stealer', by: 'G DATA', date: 'March 2026' },
+    sources: [sparkStealer],
+  },
+  { ...{ id: 'strrat-texts', name: 'STRRAT', by: 'G DATA', date: '2020' }, sources: [strrat] },
+  { ...{ id: 'sayler-texts', name: 'Sayler', by: 'Cyble', date: '2023' }, sources: [sayler] },
+  {
+    ...{ id: 'xarid-texts', name: 'Xarid-Stealer', by: 'jarscanner', date: '2026' },
+    sources: [xarid],
+  },
+  {
+    ...{ id: 'thicc', name: 'a backdoor for plugins', by: 'its author', date: 'on GitHub' },
+    sources: [
+      {
+        title: 'Robthekilla: Backdoor-Plugin',
+        url: 'https://github.com/Robthekilla/Backdoor-Plugin',
+      },
+    ],
+  },
+  {
+    ...{ id: 'fake-xeno', name: 'PowerCat', by: 'Bitdefender', date: 'Aug 2026' },
+    sources: [fakeXeno],
+  },
+  {
+    ...{ id: 'elria', name: 'ElriaGame', by: 'samarpreet.dev', date: '30 Jul 2026' },
+    sources: [elria],
+  },
+  {
+    ...{ id: 'irahook', name: 'IRAHook', by: 'G DATA', date: 'Dec 2026' },
+    sources: [irahook],
+  },
   {
     ...{ id: 'silentnet', name: 'SilentNet', by: 'SonicWall', date: '20 Nov 2026' },
     sources: [silentnet],

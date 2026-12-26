@@ -37,6 +37,8 @@ export type FactId =
   | 'console-command'
   | 'chat-secret'
   | 'fixed-name'
+  // sent by the game of a player, not only by a proxy
+  | 'plugin-message'
   // hidden address, program or class name
   | 'hidden-name';
 

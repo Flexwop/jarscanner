@@ -37,6 +37,9 @@ export type CallFact =
   // script engines
   | 'runs-script'
   | 'silences-log'
+  | 'uses-cipher'
+  | 'encrypts'
+  | 'EXEC-014'
   // writes into a program that it started
   | 'feeds-process'
   | 'writes';
@@ -90,6 +93,12 @@ const calls: Record<string, CallFact> = {
   'org/mozilla/javascript/Context.evaluateReader': 'runs-script',
 
   'java/util/logging/Logger.setUseParentHandlers': 'silences-log',
+
+  'javax/crypto/Cipher.doFinal': 'uses-cipher',
+  'javax/crypto/CipherInputStream.<init>': 'uses-cipher',
+  'javax/crypto/CipherOutputStream.<init>': 'encrypts',
+
+  'javax/tools/ToolProvider.getSystemJavaCompiler': 'EXEC-014',
 
   'org/bukkit/plugin/PluginManager.loadPlugin': 'loads-plugin',
   'org/bukkit/plugin/PluginLoader.loadPlugin': 'loads-plugin',

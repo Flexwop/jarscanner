@@ -1,6 +1,8 @@
 import type { Severity } from '../findings';
 import type { RuleId } from './catalogue';
 import { tokenNumber } from './gameNames';
+import { techniqueCombinations, techniqueRules } from './techniqueRules';
+import { windowsNames } from './windowsNames';
 
 export interface TextRule {
   id: RuleId;
@@ -68,7 +70,7 @@ export const textRules: readonly TextRule[] = [
   {
     id: 'NET-007',
     pattern:
-      /\b(?:checkip\.amazonaws\.com|ip-api\.com|api(?:64|6)?\.ipify\.org|ipinfo\.io|icanhazip\.com|ifconfig\.me|api\.ip\.sb|ident\.me|myexternalip\.com|wtfismyip\.com)\b/i,
+      /\b(?:checkip\.amazonaws\.com|ip-api\.com|api(?:64|6)?\.ipify\.org|ipinfo\.io|icanhazip\.com|ipapi\.co|ipwho\.is|ifconfig\.me|api\.ip\.sb|ident\.me|myexternalip\.com|wtfismyip\.com)\b/i,
   },
 
   { id: 'EXEC-002', pattern: /^(?:[^"]{0,300}[\\/])?(?:powershell|pwsh|cmd)(?:\.exe)?$/i },
@@ -205,6 +207,17 @@ export const textRules: readonly TextRule[] = [
   },
   { id: 'PERSIST-008', pattern: path('\\.ssh', 'authorized_keys\\b') },
   { id: 'EXEC-006', pattern: /\bshutdown(?:\.exe)?\s+(?:\/[srp]\b|-[hr]\s+(?:now\b|\+?\d))/i },
+  // the second key of Chromium, see Myth Stealer
+  { id: 'CRED-015', pattern: /\bapp_bound_encrypted_key\b|\bGoogle Chromekey1\b/i },
+  { id: 'CRED-016', pattern: /\bTokenBroker[\\/]+(?:Cache|Accounts)\b|\.tbres\b/i },
+  { id: 'CRED-017', pattern: /\b(?:exodus|atomic)\b[^\n]{0,80}?\bapp\.asar\b/i },
+  // what Firefox decrypts its saved logins with
+  { id: 'CRED-004', pattern: /^PK11SDR_Decrypt$/ },
+  { id: 'SPY-010', pattern: /^(?:CreateDesktop(?:Ex)?[AW]?$|HVNC_[A-Z]{2,})/ },
+  { id: 'PERSIST-011', pattern: /\bExplorer[\\/]+StartupApproved\b/i },
+  // ENS: the registry, and text(bytes32,string)
+  { id: 'NET-016', pattern: /\b0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e\b|^0x59d1d43c/i },
+  { id: 'DEF-011', pattern: /^-?(?:-Xdebug|-?agentlib:jdwp|-?Xrunjdwp)\b|^-?Xdebug$|^jdwp$/i },
   { id: 'CRED-008', pattern: /\bCryptUnprotectData\b|\bProtectedData\]?::Unprotect\b/ },
   { id: 'SPY-003', pattern: /^(?:SetWindowsHookEx[AW]?|GetAsyncKeyState)$/ },
 
@@ -297,6 +310,13 @@ export const textRules: readonly TextRule[] = [
     pattern: /\bamsiInitFailed\b|\bMpCmdRun(?:\.exe)?["']?\s+-RemoveDefinitions\b/i,
   },
   { id: 'DEF-001', pattern: /\b(?:Add|Set)-MpPreference\b|\bnetsh\s+advfirewall\b/i },
+  ...techniqueRules,
+  // looked up by name, e.g. with Function.getFunction of JNA
+  ...windowsNames.map(({ id, names, severity }) => ({
+    id,
+    pattern: new RegExp(`^(?:${names.join('|')})[AW]?$`),
+    ...(severity && { severity }),
+  })),
 ];
 
 /** paths are often built from parts, so all of these in one class */
@@ -355,4 +375,5 @@ export const textCombinations: readonly { id: RuleId; patterns: readonly RegExp[
   { id: 'DEF-003', patterns: [/^attrib(?:\.exe)?$/i, /^\+h$/i] },
   { id: 'EXEC-002', patterns: [/^(?:\/bin\/)?(?:ba|z|da)?sh$/, /^-c$/] },
   { id: 'EXEC-002', patterns: [/^rundll32(?:\.exe)?$/i, /^(?!url\.dll)[^,]{1,300}\.dll,/i] },
+  ...techniqueCombinations,
 ];

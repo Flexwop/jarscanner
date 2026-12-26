@@ -96,5 +96,6 @@ export function matchFile(path: string, type: FileType | null): Match[] {
   }
   if (windowsScript.test(path)) add('FILE-001', 'script or shortcut for Windows', 'high');
   else if (otherScript.test(path)) add('FILE-001', 'script');
+  if (/\.py[wcd]?\/?$/i.test(path)) add('FILE-007', 'Python code');
   return matches;
 }

@@ -39,10 +39,17 @@ const accounts = [
   'CRED-009',
   'CRED-010',
   'CRED-012',
+  'CRED-015',
+  'CRED-016',
+  ...(['CRED-021', 'CRED-025', 'CRED-026', 'CRED-027', 'CRED-028', 'CRED-032'] as const),
 ] as const;
 const autostart = [
   ...(['PERSIST-001', 'PERSIST-002', 'PERSIST-003', 'PERSIST-004'] as const),
   'PERSIST-010',
+  'PERSIST-011',
+  'PERSIST-012',
+  'PERSIST-014',
+  'PERSIST-021',
 ] as const;
 const addresses = ['NET-005', 'NET-006', 'NET-008', 'NET-009', 'NET-013'] as const;
 const loaders = ['LOAD-001', 'url-loader', 'LOAD-002'] as const;
@@ -131,6 +138,15 @@ const chains: readonly Chain[] = [
     parts: [['web-address', 'NET-012', ...addresses], ['connects'], ['runs-script']],
     highWith: [...addresses, 'hidden-name', 'NET-011'],
   },
+  // Triton, before it checked who sent the message
+  {
+    ...{ id: 'BACK-003', severity: 'low', maxCalls: 3, maxTotal: 4, scope: null },
+    parts: [['plugin-message'], ['console-command', 'gives-operator', 'EXEC-001']],
+  },
+  {
+    ...{ id: 'BACK-004', severity: 'low', maxCalls: 1, maxTotal: 1, scope: null },
+    parts: [['connects'], ['console-command']],
+  },
   // SilentNet and WeedHack go on in a Java process of their own
   {
     ...{ id: 'EXEC-011', severity: 'low', maxCalls: 1, maxTotal: 2, scope: null },
@@ -159,6 +175,21 @@ const chains: readonly Chain[] = [
     ...{ id: 'LOAD-005', severity: 'low', maxCalls: 3, maxTotal: 6, scope: 'class' },
     parts: [['writes'], ['jar-name'], ['url-loader']],
     highWith: ['hidden-name'],
+  },
+  {
+    ...{ id: 'LOAD-010', severity: 'low', maxCalls: 3, maxTotal: 7, scope: null },
+    // without an address, it only unpacks a library of its own
+    parts: [['web-address', 'NET-012', ...addresses], ['connects'], ['writes'], ['NATIVE-001']],
+    highWith: [...addresses, 'hidden-name'],
+  },
+  {
+    ...{ id: 'LOAD-011', severity: 'medium', maxCalls: 3, maxTotal: 4, scope: null },
+    parts: [['uses-cipher'], ['defines']],
+  },
+  // Sayler: writes back to the files it walks through
+  {
+    ...{ id: 'CHAIN-010', severity: 'medium', maxCalls: 1, maxTotal: 1, scope: null },
+    parts: [['writes-into-walk'], ['uses-cipher', 'encrypts']],
   },
   {
     ...{ id: 'CHAIN-005', severity: 'high', maxCalls: Infinity, scope: 'file' },
